@@ -28,11 +28,7 @@ html:not(.crt-off) body::after {
 html:not(.crt-off) body::before {
   background:
     radial-gradient(ellipse at center, transparent 58%, rgb(0 0 0 / var(--crt-vignette)) 100%),
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0 2px,
-      rgb(0 0 0 / var(--crt-line)) 2px 3px
-    ),
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / var(--crt-line)) 2px 3px),
     repeating-linear-gradient(
       to right,
       rgb(255 0 0 / var(--crt-mask)) 0 1px,
