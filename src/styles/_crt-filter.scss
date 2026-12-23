@@ -1,11 +1,11 @@
-// PROPOSTA (aguardando aprovação final, não publicada): filtro CRT leve sobre o site inteiro.
-// O Eduardo viu as versões leve e forte e escolheu a leve. Duas camadas fixas por cima de tudo,
-// sem capturar cliques. Cores diretas de propósito: o efeito é um vidro sobre a página, fora dos
-// pares de contraste do design system.
+// Filtro CRT leve sobre o site inteiro (D-105): scanlines, vinheta nas bordas e uma faixa clara que
+// desce devagar. Duas camadas fixas por cima de tudo, sem capturar cliques. Cores diretas de
+// propósito: é um vidro sobre a página, fora dos pares de contraste do design system.
+// `--mc-crt-overlay` é reutilizado por quem abre na camada de cima (o dossiê em tela cheia).
 html {
-  --crt-line: 0.16;
-  --crt-vignette: 0.32;
-  --crt-band: 0.03;
+  --mc-crt-overlay:
+    radial-gradient(ellipse at center, transparent 58%, rgb(0 0 0 / 0.32) 100%),
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.16) 2px 3px);
 }
 
 body::before,
@@ -17,11 +17,9 @@ body::after {
   pointer-events: none;
 }
 
-// Scanlines (3 px, 1 escura) e vinheta nas bordas.
+// Scanlines (3 px, 1 escura) e vinheta.
 body::before {
-  background:
-    radial-gradient(ellipse at center, transparent 58%, rgb(0 0 0 / var(--crt-vignette)) 100%),
-    repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / var(--crt-line)) 2px 3px);
+  background: var(--mc-crt-overlay);
 }
 
 // Faixa clara que desce devagar e um tremor leve de brilho.
@@ -29,7 +27,7 @@ body::after {
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgb(255 255 255 / var(--crt-band)) 50%,
+    rgb(255 255 255 / 0.03) 50%,
     transparent 100%
   );
   background-size: 100% 28vh;

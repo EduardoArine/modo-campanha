@@ -31,6 +31,17 @@ dialog {
     background: transparent;
   }
 
+  // Filtro CRT do site (D-105): o diálogo abre na camada de cima, fora do alcance do filtro da
+  // página, então repete aqui as mesmas scanlines e vinheta.
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: var(--mc-crt-overlay);
+  }
+
   &::after {
     content: '';
     position: fixed;
