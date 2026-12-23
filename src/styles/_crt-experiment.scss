@@ -1,0 +1,82 @@
+// EXPERIMENTO (não aprovado, não publicar): filtro CRT sobre o site inteiro, para o Eduardo avaliar.
+// Duas camadas fixas por cima de tudo, sem capturar cliques. Cores diretas de propósito: é um
+// estudo, fora do design system. Intensidade: `?crt=leve` (padrão), `?crt=forte`, `?crt=off`.
+html {
+  --crt-line: 0.16;
+  --crt-vignette: 0.32;
+  --crt-mask: 0;
+  --crt-band: 0.03;
+}
+
+html.crt-strong {
+  --crt-line: 0.3;
+  --crt-vignette: 0.5;
+  --crt-mask: 0.1;
+  --crt-band: 0.05;
+}
+
+html:not(.crt-off) body::before,
+html:not(.crt-off) body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+}
+
+// Scanlines (3 px, 1 escura), máscara RGB em colunas e vinheta nas bordas.
+html:not(.crt-off) body::before {
+  background:
+    radial-gradient(ellipse at center, transparent 58%, rgb(0 0 0 / var(--crt-vignette)) 100%),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 2px,
+      rgb(0 0 0 / var(--crt-line)) 2px 3px
+    ),
+    repeating-linear-gradient(
+      to right,
+      rgb(255 0 0 / var(--crt-mask)) 0 1px,
+      rgb(0 255 0 / var(--crt-mask)) 1px 2px,
+      rgb(0 0 255 / var(--crt-mask)) 2px 3px
+    );
+}
+
+// Faixa clara que desce devagar e um tremor leve de brilho.
+html:not(.crt-off) body::after {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(255 255 255 / var(--crt-band)) 50%,
+    transparent 100%
+  );
+  background-size: 100% 28vh;
+  background-repeat: no-repeat;
+  animation:
+    crt-band 7s linear infinite,
+    crt-flicker 0.18s steps(2) infinite;
+}
+
+@keyframes crt-band {
+  from {
+    background-position: 0 -30vh;
+  }
+  to {
+    background-position: 0 130vh;
+  }
+}
+
+@keyframes crt-flicker {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.crt-off) body::after {
+    animation: none;
+    background: none;
+  }
+}
