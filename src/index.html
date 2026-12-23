@@ -48,14 +48,6 @@
     <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <!-- EXPERIMENTO do filtro CRT: ?crt=forte ou ?crt=off (padrão: leve). Não publicar. -->
-    <script>
-      (function () {
-        var m = /[?&]crt=(\w+)/.exec(location.search);
-        if (m && m[1] === 'forte') document.documentElement.classList.add('crt-strong');
-        if (m && m[1] === 'off') document.documentElement.classList.add('crt-off');
-      })();
-    </script>
   </head>
   <body>
     <app-root></app-root>
