@@ -1735,5 +1735,17 @@ Status possíveis: `Aceita` · `Proposta` · `Substituída` · `Rejeitada`
   - **Firefox (Gecko) e WebKit (motor do Safari), no Playwright:** `/` e `/en` em 1440 e 390 px, com as seis seções, fontes, teaser, troca de cartucho, dossiê e Diário; sem erros nem rolagem lateral.
   - **Achado no WebKit:** o build do WebKit para Windows ignora o eixo de peso da IBM Plex Sans (fonte variável, um arquivo com os pesos 100–700) e desenha tudo no peso padrão do arquivo, o mais fino (100). O Safari de macOS e iOS suporta fontes variáveis desde 2017, então o provável é ser uma limitação desse build. **A conferir num iPhone ou Mac.** Se o texto aparecer fino lá, a correção é trocar o arquivo variável por pesos estáticos (400, 500, 600 e 700).
   - **Não dá para fazer daqui (contas do Eduardo):** LinkedIn Post Inspector e envio do `sitemap.xml` ao Search Console.
-- **Status:** implementado na branch `feat/content-pass`, para revisão do Eduardo. Sem merge e sem deploy.
+- **Status:** publicado em 2026-11-10 (PR #9), a pedido do Eduardo, para a divulgação no LinkedIn. O SYSTEM HORIZON jogável (D-103) e os minijogos (D-104) não entraram.
 
+## D-105 — Filtro CRT leve no site inteiro
+
+- **Data:** 2026-12-23
+- **Pedido do Eduardo:** ver o site inteiro com um filtro CRT. Comparou as versões leve e forte (Hero e Status do Jogador, desktop e celular) e escolheu a **leve**, para publicar. A forte (com máscara RGB em colunas) escurecia a página e sujava o texto pequeno e a foto.
+- **O que é:** duas camadas fixas por cima da página (`src/styles/_crt-filter.scss`), sem capturar cliques: scanlines de 3 px (1 escura, 16%), vinheta nas bordas (até 32%) e uma faixa clara que desce devagar, com um tremor leve de brilho. Com movimento reduzido ficam só as scanlines e a vinheta, paradas. Na impressão o filtro some.
+- **Sem grade dobrada:** as scanlines próprias do tubo do Inventário (`mc-crt-front`, D-095) e da tela do SYSTEM HORIZON (D-079) saíram; a vinheta e o reflexo do tubo continuam. Duas grades somadas davam moiré ao rolar.
+- **Dossiê em tela cheia no celular (D-096):** o diálogo abre na camada de cima, fora do alcance do filtro da página, e repete as mesmas scanlines e vinheta (`--mc-crt-overlay`).
+- **Seções congeladas:** o filtro passa por cima de Header, Hero, Player Status, Inventário e Contato, a pedido do Eduardo; nenhum layout, texto ou medida mudou.
+- **Cores:** preto e branco diretos com transparência, fora dos pares de contraste do design system: é um vidro sobre a página, não uma cor de interface.
+- **Validação:** 197 testes, Prettier, `build` e `build:gh-pages`; Hero, Inventário (troca de cartucho e dossiê) e dossiê em tela cheia no celular abertos no navegador, sem erros no console.
+- **Numeração:** D-103 e D-104 são do SYSTEM HORIZON jogável e dos minijogos, ainda em branches próprias.
+- **Status:** aprovado pelo Eduardo e publicado em 2026-12-23.

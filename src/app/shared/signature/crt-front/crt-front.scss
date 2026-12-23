@@ -55,7 +55,8 @@
 }
 
 // Filtro de tubo (D-095): por cima do conteúdo, leve o bastante para não atrapalhar a leitura.
-// Scanlines de 3 px (1 escura), vinheta nas bordas e um reflexo frio no alto. Estático.
+// Vinheta nas bordas e um reflexo frio no alto. Estático. As scanlines vêm do filtro CRT do site
+// inteiro (D-105); as daqui saíram para não somar duas grades.
 .filter {
   position: absolute;
   inset: 0;
@@ -63,7 +64,6 @@
   pointer-events: none;
   background:
     radial-gradient(70% 45% at 30% 8%, var(--mc-material-highlight), transparent 70%),
-    radial-gradient(closest-side, transparent 72%, var(--mc-material-groove)),
-    repeating-linear-gradient(to bottom, transparent 0 2px, var(--mc-material-groove) 2px 3px);
+    radial-gradient(closest-side, transparent 72%, var(--mc-material-groove));
   opacity: 0.55;
 }

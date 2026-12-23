@@ -1,0 +1,72 @@
+// Filtro CRT leve sobre o site inteiro (D-105): scanlines, vinheta nas bordas e uma faixa clara que
+// desce devagar. Duas camadas fixas por cima de tudo, sem capturar cliques. Cores diretas de
+// propósito: é um vidro sobre a página, fora dos pares de contraste do design system.
+// `--mc-crt-overlay` é reutilizado por quem abre na camada de cima (o dossiê em tela cheia).
+html {
+  --mc-crt-overlay:
+    radial-gradient(ellipse at center, transparent 58%, rgb(0 0 0 / 0.32) 100%),
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.16) 2px 3px);
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+}
+
+// Scanlines (3 px, 1 escura) e vinheta.
+body::before {
+  background: var(--mc-crt-overlay);
+}
+
+// Faixa clara que desce devagar e um tremor leve de brilho.
+body::after {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(255 255 255 / 0.03) 50%,
+    transparent 100%
+  );
+  background-size: 100% 28vh;
+  background-repeat: no-repeat;
+  animation:
+    crt-band 7s linear infinite,
+    crt-flicker 0.18s steps(2) infinite;
+}
+
+@keyframes crt-band {
+  from {
+    background-position: 0 -30vh;
+  }
+  to {
+    background-position: 0 130vh;
+  }
+}
+
+@keyframes crt-flicker {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.7;
+  }
+}
+
+// Movimento reduzido: só as scanlines e a vinheta, paradas.
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+    background: none;
+  }
+}
+
+// Impressão: sem filtro.
+@media print {
+  body::before,
+  body::after {
+    display: none;
+  }
+}
