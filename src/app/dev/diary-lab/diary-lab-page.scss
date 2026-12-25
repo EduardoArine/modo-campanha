@@ -1,0 +1,525 @@
+// Protótipo descartável: passa do orçamento de aviso (4 kB) de propósito; se a direção for aprovada,
+// a versão final é dividida em componentes dentro do orçamento.
+// LABORATÓRIO DEV-ONLY do Diário (protótipo): leitura em rolagem com palco fixo. ≥ 1200: mapa
+// fixo à esquerda e histórias à direita; abaixo disso, o palco vira uma faixa compacta presa sob
+// o header (mini mapa + capítulo). Os tons por capítulo são só filtros CSS sobre a arte atual,
+// para simular "um mundo por capítulo" sem gerar arte nova.
+@use 'mc' as *;
+
+:host {
+  display: block;
+}
+
+p,
+h1,
+h2,
+h3,
+ol,
+ul {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+// Papéis tipográficos agrupados (orçamento de estilo do componente, D-035).
+.lab-bar,
+.band-name,
+.band-when,
+.point--open,
+.eyebrow,
+.now,
+.when,
+.kind,
+.note,
+.bridge-hint {
+  @include type(caption);
+}
+
+.intro,
+.chapter-name,
+.signature,
+.story-title,
+.text {
+  @include type(body);
+}
+
+.lab-bar {
+  padding: space(2) space(4);
+  color: var(--mc-text-muted);
+  background: var(--mc-elevated);
+
+  a {
+    margin-inline-start: space(3);
+    color: var(--mc-accent);
+  }
+}
+
+.lab {
+  padding-block: space(7);
+}
+
+.head,
+.ruler,
+.chapter {
+  grid-column: content;
+}
+
+.title {
+  @include type(section-title);
+  color: var(--mc-text);
+}
+
+.intro {
+  max-width: 38rem;
+  margin-block-start: space(3);
+  color: var(--mc-text-muted);
+}
+
+// --- Linha do tempo ---------------------------------------------------------------------------
+.ruler {
+  display: flex;
+  gap: space(2);
+  margin-block: space(6) space(7);
+}
+
+.band {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.band-name,
+.band-when {
+  color: var(--mc-text-muted);
+}
+
+.band-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.band-num {
+  color: var(--mc-accent);
+}
+
+.band-title {
+  display: none;
+  margin-inline-start: space(2);
+  color: var(--mc-text);
+
+  @include mq(md) {
+    display: inline;
+  }
+}
+
+.points {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-block: space(2);
+  padding-inline: space(1);
+  border-block: var(--mc-border-width-default) solid var(--mc-border);
+  background: var(--mc-surface);
+}
+
+.point {
+  display: grid;
+  place-items: center;
+  width: space(5);
+  height: space(6);
+  color: var(--mc-text-muted);
+  text-decoration: none;
+
+  &::before {
+    content: '';
+    width: space(2);
+    height: space(2);
+    border: var(--mc-border-width-strong) solid currentColor;
+    border-radius: var(--mc-radius-round);
+    background: var(--mc-bg);
+  }
+
+  &.is-done {
+    color: var(--mc-accent);
+  }
+
+  &.is-active::before {
+    width: space(3);
+    height: space(3);
+    border-color: var(--mc-accent);
+    background: var(--mc-accent);
+  }
+
+  &:hover::before {
+    border-color: var(--mc-text);
+  }
+
+  &:focus-visible {
+    outline: var(--mc-border-width-strong) solid var(--mc-focus-ring);
+  }
+}
+
+.point--open {
+  &::before {
+    display: none;
+  }
+
+  &.is-active {
+    color: var(--mc-accent);
+  }
+}
+
+// --- Capítulo: palco fixo + histórias ---------------------------------------------------------
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(5);
+  margin-block-end: space(8);
+
+  @include mq(xl) {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: space(7);
+    align-items: start;
+  }
+}
+
+.stage {
+  position: sticky;
+  top: var(--mc-header-block, var(--mc-header-height));
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  gap: space(3);
+  align-items: center;
+  margin-inline: calc(-1 * var(--mc-page-margin));
+  padding: space(2) var(--mc-page-margin);
+  border-block-end: var(--mc-border-width-default) solid var(--mc-border);
+  background: var(--mc-bg);
+
+  @include mq(xl) {
+    top: calc(var(--mc-header-block, var(--mc-header-height)) + #{space(5)});
+    grid-template-columns: minmax(0, 1fr);
+    gap: space(4);
+    margin-inline: 0;
+    padding: 0;
+    border: 0;
+  }
+}
+
+.stage-head {
+  order: 2;
+
+  @include mq(xl) {
+    order: 0;
+  }
+}
+
+.eyebrow {
+  color: var(--mc-accent);
+}
+
+.chapter-name {
+  font-weight: 600;
+  color: var(--mc-text);
+
+  @include mq(xl) {
+    @include type(section-title);
+  }
+}
+
+.signature {
+  display: none;
+  margin-block-start: space(2);
+  color: var(--mc-text-muted);
+
+  @include mq(xl) {
+    display: block;
+  }
+}
+
+.map {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: var(--mc-border-width-default) solid var(--mc-border-accent);
+  border-radius: var(--mc-radius-sm);
+  background: var(--mc-bg);
+}
+
+.art,
+.light,
+.route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.art {
+  object-fit: cover;
+}
+
+// Tons por capítulo (simulação): manhã, dia e noite sobre a mesma família de arte.
+.light {
+  mix-blend-mode: soft-light;
+}
+
+.tone-00 {
+  .art {
+    filter: hue-rotate(-18deg) saturate(0.75) brightness(1.22);
+  }
+
+  .light {
+    background: linear-gradient(180deg, #ffe9c4, #9fd0ff);
+    opacity: 0.55;
+  }
+}
+
+.tone-01 {
+  .art {
+    filter: hue-rotate(8deg) saturate(1.05) brightness(1.12);
+  }
+
+  .light {
+    background: linear-gradient(180deg, #fff3c9, #ffd08a);
+    opacity: 0.35;
+  }
+}
+
+.tone-02 {
+  .art {
+    filter: hue-rotate(-28deg) saturate(0.9) brightness(0.82);
+  }
+
+  .light {
+    background: linear-gradient(180deg, #2b3a8c, #120a2e);
+    opacity: 0.6;
+  }
+}
+
+.route path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.route-shadow {
+  stroke: var(--mc-bg);
+  stroke-width: 2.2;
+  opacity: 0.7;
+}
+
+.route-line {
+  stroke: var(--mc-text);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 2;
+}
+
+.route-travelled {
+  stroke: var(--mc-accent);
+  stroke-width: 1.2;
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 700ms ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: space(3);
+  height: space(3);
+  border: var(--mc-border-width-strong) solid var(--mc-text);
+  border-radius: var(--mc-radius-round);
+  color: var(--mc-text);
+  background: var(--mc-bg);
+  transform: translate(-50%, -50%);
+  transition: transform 200ms ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  @include mq(xl) {
+    width: space(5);
+    height: space(5);
+  }
+
+  &.is-done {
+    border-color: var(--mc-accent);
+  }
+
+  &.is-active {
+    border-color: var(--mc-accent);
+    color: var(--mc-text-on-accent);
+    background: var(--mc-accent);
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+}
+
+.pin-num {
+  display: none;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+
+  @include mq(xl) {
+    display: block;
+  }
+}
+
+.pin--open {
+  border-style: dashed;
+}
+
+// --- Histórias --------------------------------------------------------------------------------
+.stories {
+  display: grid;
+  gap: space(7);
+  min-width: 0;
+
+  @include mq(xl) {
+    // A primeira história começa alinhada ao mapa; a última ainda cruza o meio da tela.
+    padding-block-end: 30vh;
+  }
+}
+
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(3);
+  max-width: 36rem;
+  position: relative;
+
+  padding-inline-start: space(4);
+  border-inline-start: var(--mc-border-width-strong) solid var(--mc-border);
+  opacity: 0.55;
+  transition:
+    opacity 300ms ease-out,
+    border-color 300ms ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  &.is-active {
+    border-color: var(--mc-accent);
+    opacity: 1;
+  }
+}
+
+.when {
+  display: flex;
+  gap: space(2);
+  align-items: baseline;
+  color: var(--mc-text-muted);
+}
+
+.num {
+  color: var(--mc-accent);
+}
+
+.story-title {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--mc-text);
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  border: var(--mc-border-width-default) solid var(--mc-border);
+  border-radius: var(--mc-radius-sm);
+}
+
+.text {
+  color: var(--mc-text);
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: space(2);
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--mc-radius-sm);
+  }
+}
+
+.refs {
+  display: grid;
+  gap: space(2);
+
+  // Títulos longos quebram linha; o ícone externo segue o fim do texto.
+  a {
+    display: inline;
+    white-space: normal;
+  }
+}
+
+// Marco em leitura, sob o mapa (≥ 1200) ou ao lado do mini mapa.
+.now {
+  margin-block-start: space(1);
+  color: var(--mc-text-muted);
+
+  @include mq(xl) {
+    margin-block-start: space(3);
+    @include type(body);
+    color: var(--mc-text);
+  }
+}
+
+.now-step {
+  color: var(--mc-accent);
+}
+
+.now-title {
+  display: none;
+
+  @include mq(xl) {
+    display: inline;
+  }
+}
+
+.kind,
+.note,
+.bridge-hint {
+  color: var(--mc-text-muted);
+}
+
+.bridge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(3);
+  align-items: center;
+  margin-block-start: space(2);
+}
+
+.story--open {
+  padding: space(5);
+  border: var(--mc-border-width-default) dashed var(--mc-border-accent);
+  border-radius: var(--mc-radius-sm);
+  background: var(--mc-surface);
+}
+
+// Alvo dos saltos: abaixo de 1200 px o palco compacto fica preso sob o header, então o alvo fica
+// acima da história (o Angular rola até a âncora descontando só o header).
+.anchor {
+  position: absolute;
+  top: -8.5rem;
+
+  @include mq(xl) {
+    top: 0;
+  }
+}

@@ -1,0 +1,259 @@
+<p class="lab-bar">{{ lab.bar }}</p>
+<main class="lab mc-page-grid" id="main-content">
+  <header class="head">
+    <h1 class="title">{{ ui().sections.campaignLog }}</h1>
+    <p class="intro">{{ lab.intro }}</p>
+  </header>
+
+  <!-- Linha do tempo: uma faixa por capítulo, um ponto por marco, na ordem real (sem escala de anos,
+       porque parte dos marcos só tem época). -->
+  <nav class="ruler" [attr.aria-label]="lab.ruler">
+    @for (c of chapters; track c.chapter.id) {
+      <div class="band" [style.flex-grow]="c.entries.length + (c.open ? 1 : 0)">
+        <p class="band-name">
+          <span class="band-num"
+            >{{ ui().campaignLog.diary.chapterShort }} {{ c.chapter.number }}</span
+          >
+          @if (c.chapter.name; as name) {
+            <span class="band-title">{{ locale.pick(name) }}</span>
+          }
+        </p>
+        <ol class="points" role="list">
+          @for (e of c.entries; track e.entry.id) {
+            <li>
+              <a
+                class="point"
+                [href]="path + '#m-' + e.entry.id"
+                [class.is-done]="e.order < activeOrder()"
+                [class.is-active]="e.entry.id === active()"
+                [attr.aria-current]="e.entry.id === active() ? 'step' : null"
+              >
+                <span class="mc-visually-hidden">
+                  {{ ui().campaignLog.checkpoint }} {{ pad(e.order + 1) }}:
+                  {{ locale.pick(e.entry.title) }}
+                </span>
+              </a>
+            </li>
+          }
+          @if (c.open) {
+            <li>
+              <a
+                class="point point--open"
+                [href]="path + '#m-open'"
+                [class.is-active]="active() === 'open'"
+              >
+                <span aria-hidden="true">?</span>
+                <span class="mc-visually-hidden">{{ lab.openTitle }}</span>
+              </a>
+            </li>
+          }
+        </ol>
+        <p class="band-when">
+          @if (c.chapter.period; as period) {
+            {{ period.start }} —
+            {{ period.end === 'present' ? lab.today : (period.end ?? period.start) }}
+          } @else {
+            <app-campaign-when [when]="c.entries[0].entry.when" />
+          }
+        </p>
+      </div>
+    }
+  </nav>
+
+  @for (c of chapters; track c.chapter.id) {
+    <section class="chapter" [class]="'chapter tone-' + c.chapter.number">
+      <!-- Palco fixo: capítulo, mapa e marco em leitura. A rota se desenha conforme a rolagem. -->
+      <div class="stage">
+        <div class="stage-head">
+          <p class="eyebrow">
+            {{ ui().campaignLog.chapter }} {{ c.chapter.number }}
+            @if (c.chapter.period; as period) {
+              · {{ period.start }} —
+              {{ period.end === 'present' ? lab.today : (period.end ?? period.start) }}
+            }
+          </p>
+          @if (c.chapter.name; as name) {
+            <h2 class="chapter-name">{{ locale.pick(name) }}</h2>
+          }
+          @if (c.chapter.signature; as signature) {
+            <p class="signature">{{ locale.pick(signature) }}</p>
+          }
+          @if (current(c); as now) {
+            <p class="now">
+              <span class="now-step">
+                {{ ui().campaignLog.checkpoint }} {{ pad(now.index + 1) }}
+                {{ ui().campaignLog.diary.of }} {{ pad(c.entries.length) }}
+              </span>
+              <span class="now-title">· {{ locale.pick(now.entry.title) }}</span>
+            </p>
+          }
+        </div>
+        <div class="map" aria-hidden="true">
+          @if (c.chapter.map; as art) {
+            <img
+              class="art"
+              [src]="art.src"
+              [attr.srcset]="art.srcset ?? null"
+              sizes="(min-width: 1200px) 640px, (min-width: 768px) 50vw, 60vw"
+              [width]="art.width"
+              [height]="art.height"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          }
+          <span class="light"></span>
+          <svg class="route" [attr.viewBox]="viewBox">
+            <path class="route-shadow" [attr.d]="c.d" />
+            <path class="route-line" [attr.d]="c.d" />
+            <path
+              class="route-travelled"
+              pathLength="1"
+              [attr.d]="c.d"
+              [style.stroke-dashoffset]="1 - travelled(c)"
+            />
+          </svg>
+          @for (e of c.entries; track e.entry.id) {
+            <span
+              class="pin"
+              [class.is-done]="e.order < activeOrder()"
+              [class.is-active]="e.entry.id === active()"
+              [style.left.%]="e.entry.map.x"
+              [style.top.%]="e.entry.map.y"
+            >
+              <span class="pin-num">{{ pad(e.index + 1) }}</span>
+            </span>
+          }
+          @if (c.open; as open) {
+            <span
+              class="pin pin--open"
+              [class.is-active]="active() === 'open'"
+              [style.left.%]="open.x"
+              [style.top.%]="open.y"
+              ><span class="pin-num">?</span></span
+            >
+          }
+        </div>
+      </div>
+
+      <!-- Histórias inteiras, na ordem, sem botão de abrir. -->
+      <ol class="stories" role="list">
+        @for (e of c.entries; track e.entry.id) {
+          <li>
+            <article
+              class="story"
+              [attr.data-entry]="e.entry.id"
+              [class.is-active]="e.entry.id === active()"
+            >
+              <span class="anchor" [id]="'m-' + e.entry.id"></span>
+              <p class="when">
+                <span class="num">{{ pad(e.index + 1) }}</span>
+                <app-campaign-when [when]="e.entry.when" />
+              </p>
+              <h3 class="story-title">{{ locale.pick(e.entry.title) }}</h3>
+              @if (e.entry.image; as image) {
+                <img
+                  class="image"
+                  [src]="image.src"
+                  [attr.srcset]="image.srcset ?? null"
+                  sizes="(min-width: 1200px) 480px, (min-width: 768px) 45vw, 100vw"
+                  [width]="image.width"
+                  [height]="image.height"
+                  [alt]="locale.pick(image.alt)"
+                  loading="lazy"
+                  decoding="async"
+                />
+              }
+              @for (paragraph of locale.pick(e.entry.story); track $index) {
+                <p class="text">{{ paragraph }}</p>
+              }
+              @if (e.entry.photos; as photos) {
+                <div class="photos">
+                  @for (photo of photos; track photo.src) {
+                    <img
+                      [src]="photo.src"
+                      [srcset]="photo.srcset"
+                      sizes="(min-width: 768px) 240px, 50vw"
+                      [width]="photo.width"
+                      [height]="photo.height"
+                      [alt]="locale.pick(photo.alt)"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  }
+                </div>
+              }
+              @if (e.entry.links; as links) {
+                <ul class="refs" role="list">
+                  @for (link of links; track link.url; let r = $index) {
+                    <li>
+                      @if (r === 0 || links[r - 1].kind !== link.kind) {
+                        <p class="kind">{{ ui().campaignLog.links[link.kind] }}</p>
+                      }
+                      <a
+                        mcAction="text"
+                        [href]="link.url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {{ locale.pick(link.label) }} <mc-icon name="external" />
+                        <span class="mc-visually-hidden">{{ ui().a11y.newTab }}</span>
+                      </a>
+                      @if (link.note; as note) {
+                        <p class="note">{{ locale.pick(note) }}</p>
+                      }
+                    </li>
+                  }
+                </ul>
+              }
+              @if (e.cartridge; as cart) {
+                @if (projectOf(cart); as project) {
+                  <!-- Ponte com o Inventário: o Diário conta o porquê; o cartucho, o quê. -->
+                  <p class="bridge">
+                    <a mcAction="secondary" [href]="path + '?cart=' + cart + '#project-inventory'">
+                      {{ lab.insert }} {{ project.serial }}
+                      <mc-icon name="chevron-right" />
+                    </a>
+                    <span class="bridge-hint">{{ lab.insertHint }}</span>
+                  </p>
+                }
+              }
+            </article>
+          </li>
+        }
+        @if (c.open) {
+          <li>
+            <!-- Ponto em aberto: o fim da leitura vira o convite ao contato. -->
+            <article
+              class="story story--open"
+              data-entry="open"
+              [class.is-active]="active() === 'open'"
+            >
+              <span class="anchor" id="m-open"></span>
+              <p class="when">
+                <span class="num">?</span>
+                {{ ui().campaignLog.ongoing }}
+              </p>
+              <h3 class="story-title">{{ lab.openTitle }}</h3>
+              <p class="text">{{ lab.openText }}</p>
+              @if (mail) {
+                <p class="bridge">
+                  <a mcAction="primary" [href]="mail">{{ lab.openAction }}</a>
+                </p>
+              }
+            </article>
+          </li>
+        }
+      </ol>
+    </section>
+  }
+</main>
+
+<!-- O Inventário real, para testar a ponte: `?cart=` abre com o cartucho pedido já encaixado. -->
+@if (loaded; as l) {
+  <p class="lab-bar lab-bar--back">
+    {{ lab.inventoryNote }} {{ l.project.serial }}
+    <a [href]="path + search + '#m-' + l.from">← {{ lab.back }}</a>
+  </p>
+}
+<app-project-inventory-section />
