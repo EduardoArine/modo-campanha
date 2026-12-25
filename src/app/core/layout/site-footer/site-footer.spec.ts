@@ -35,10 +35,20 @@ describe('SiteFooter', () => {
     );
   });
 
-  it('carries only the signature: no links, icons, brand mark or game language', async () => {
+  // D-108: o único link é o das notas de atualização, no idioma da página.
+  it('links to the patch notes in the page locale', async () => {
+    expect((await renderAt('/')).querySelector('a')?.getAttribute('href')).toBe('/patch-notes');
+    TestBed.resetTestingModule();
+    expect((await renderAt('/en')).querySelector('a')?.getAttribute('href')).toBe(
+      '/en/patch-notes',
+    );
+  });
+
+  it('carries only the signature and one text link: no icons, brand mark or game language', async () => {
     const el = await renderAt('/');
 
-    expect(el.querySelectorAll('a, button, mc-icon, svg, img').length).toBe(0);
+    expect(el.querySelectorAll('a').length).toBe(1);
+    expect(el.querySelectorAll('button, mc-icon, svg, img').length).toBe(0);
     expect(el.textContent).not.toMatch(/SAVE|CONTINUE|MC-01|STATUS|GitHub|LinkedIn|Currículo/);
     expect(el.querySelector('h2, h3')).toBeNull();
   });

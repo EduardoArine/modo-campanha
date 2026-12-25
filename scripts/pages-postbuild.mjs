@@ -7,7 +7,8 @@
 // - en.html: deixa /en responder sem o redirecionamento para /en/ (diretório).
 // - canonical, hreflang, og:url e og:image (og-image-<idioma>.png, D-085) estáticos nos dois idiomas;
 //   o LocaleService atualiza as mesmas tags.
-// - sitemap.xml com as duas versões.
+// - páginas internas pré-renderizadas (notas de atualização, D-108): as mesmas tags, com a URL delas.
+// - sitemap.xml com as duas versões de cada página.
 // Falha (exit 1) se alguma marcação esperada não existir ou se o build já tiver sido processado:
 // o deploy não sai pela metade nem com tags duplicadas.
 import fs from 'node:fs';
@@ -52,13 +53,13 @@ function replaceOnce(html, pattern, value, label) {
 }
 
 /** canonical + hreflang + og:url + og:image antes do </head>. */
-function withLinks(html, locale) {
+function withLinks(html, locale, pageUrls = urls) {
   const tags = [
-    `<link rel="canonical" href="${urls[locale]}">`,
-    `<link rel="alternate" hreflang="pt-BR" href="${urls['pt-BR']}">`,
-    `<link rel="alternate" hreflang="en" href="${urls.en}">`,
-    `<link rel="alternate" hreflang="x-default" href="${urls['pt-BR']}">`,
-    `<meta property="og:url" content="${urls[locale]}">`,
+    `<link rel="canonical" href="${pageUrls[locale]}">`,
+    `<link rel="alternate" hreflang="pt-BR" href="${pageUrls['pt-BR']}">`,
+    `<link rel="alternate" hreflang="en" href="${pageUrls.en}">`,
+    `<link rel="alternate" hreflang="x-default" href="${pageUrls['pt-BR']}">`,
+    `<meta property="og:url" content="${pageUrls[locale]}">`,
     `<meta property="og:image" content="${site}og-image-${locale}.png">`,
   ].join('');
   return replaceOnce(html, /<\/head>/, `${tags}</head>`, '</head>');
@@ -123,14 +124,35 @@ fs.mkdirSync(path.join(dir, 'en'), { recursive: true });
 fs.writeFileSync(path.join(dir, 'en', 'index.html'), enOut);
 fs.writeFileSync(path.join(dir, 'en.html'), enOut);
 
-const alternates = Object.entries(urls)
-  .map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`)
-  .join('');
+// Páginas internas pré-renderizadas (D-108): mesmas tags, com a URL de cada uma, e uma cópia
+// `<rota>.html` para responder sem o redirecionamento para o diretório. Página ausente = build
+// sem pré-renderização: fica com o 404.html (SPA).
+const sitemapPages = [urls];
+for (const route of ['patch-notes']) {
+  const pageUrls = { 'pt-BR': site + route, en: `${site}en/${route}` };
+  const files = { 'pt-BR': path.join(dir, route), en: path.join(dir, 'en', route) };
+  if (!Object.values(files).every((file) => fs.existsSync(path.join(file, 'index.html')))) continue;
+  for (const [locale, file] of Object.entries(files)) {
+    const html = withLinks(
+      fs.readFileSync(path.join(file, 'index.html'), 'utf8'),
+      locale,
+      pageUrls,
+    );
+    fs.writeFileSync(path.join(file, 'index.html'), html);
+    fs.writeFileSync(`${file}.html`, html);
+  }
+  sitemapPages.push(pageUrls);
+}
+
+const sitemapEntries = sitemapPages.flatMap((pageUrls) => {
+  const alternates = Object.entries(pageUrls)
+    .map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`)
+    .join('');
+  return Object.values(pageUrls).map((loc) => `  <url><loc>${loc}</loc>${alternates}</url>`);
+});
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${Object.values(urls)
-  .map((loc) => `  <url><loc>${loc}</loc>${alternates}</url>`)
-  .join('\n')}
+${sitemapEntries.join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(dir, 'sitemap.xml'), sitemap);

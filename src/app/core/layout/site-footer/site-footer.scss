@@ -31,3 +31,16 @@ p {
   @include type(caption);
   color: var(--mc-text-muted);
 }
+
+.notes a {
+  @include type(caption);
+  color: var(--mc-text-secondary);
+
+  &:hover {
+    color: var(--mc-text);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

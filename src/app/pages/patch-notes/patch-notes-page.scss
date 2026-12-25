@@ -1,0 +1,106 @@
+// Notas de atualização (D-108): página de leitura, uma coluna. Data à esquerda a partir de md.
+@use 'mc' as *;
+
+main {
+  padding-block: space(8) var(--mc-space-section);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.page {
+  max-width: 52rem;
+}
+
+.code {
+  margin: 0;
+  @include type(label);
+  color: var(--mc-accent);
+}
+
+.title {
+  margin: space(2) 0 0;
+  @include type(section-title);
+}
+
+.intro {
+  margin: space(4) 0 0;
+  @include type(body-l);
+  color: var(--mc-text-secondary);
+  text-wrap: pretty;
+}
+
+.notes,
+.changes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notes {
+  margin-top: space(7);
+}
+
+.note {
+  display: grid;
+  gap: space(2);
+  padding-block: space(5);
+  border-top: var(--mc-border-width-default) solid var(--mc-border-subtle);
+
+  @include mq(md) {
+    grid-template-columns: 12rem 1fr;
+    gap: space(5);
+  }
+}
+
+.date {
+  margin: 0;
+  @include type(label);
+  color: var(--mc-accent);
+}
+
+.name {
+  margin: 0;
+  @include type(title-m);
+}
+
+.changes {
+  margin-top: space(3);
+
+  li {
+    position: relative;
+    padding-left: space(4);
+    @include type(body);
+    color: var(--mc-text-secondary);
+    text-wrap: pretty;
+
+    & + li {
+      margin-top: space(2);
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.6em;
+      width: 0.375rem;
+      height: 0.375rem;
+      background: var(--mc-accent);
+    }
+  }
+}
+
+.refs {
+  margin: space(3) 0 0;
+  @include type(caption);
+  color: var(--mc-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(4);
+  margin-top: space(6);
+}
