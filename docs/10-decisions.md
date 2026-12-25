@@ -1813,4 +1813,4 @@ Status possíveis: `Aceita` · `Proposta` · `Substituída` · `Rejeitada`
 - **O que não muda:** conteúdo canônico (D-074), artes, coordenadas dos marcos, fechamentos de capítulo, regras de honestidade (sem status, cadeado ou progresso; nenhuma data inferida). O mapa passa a ser decorativo (`aria-hidden`); a navegação está na linha do tempo e a leitura, nas histórias.
 - **Consequências:** a Home fica bem mais longa (a seção passa de cerca de 950 px para cerca de 15 mil no desktop); por isso o Diário abre com o link "Pular para o contato". Cada capítulo tem um tom de luz por filtro CSS sobre a arte atual (simulação de "um mundo por capítulo"; mapas novos dependem de arte do Eduardo). "Ver no Diário" a partir do dossiê do cartucho fica para depois (mexe dentro do CRT congelado).
 - **Aguardando o Eduardo:** o texto do cartão "Próximo marco: ?" e os tons por capítulo.
-- **Status:** implementado; publicação depende da autorização do Eduardo.
+- **Status:** publicado em 2026-12-25.
