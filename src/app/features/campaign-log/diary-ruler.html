@@ -1,0 +1,59 @@
+<nav class="ruler" [attr.aria-label]="ui().campaignLog.diary.ruler">
+  @for (c of chapters(); track c.chapter.id) {
+    <div class="band" [style.flex-grow]="c.entries.length + (c.chapter.openNode ? 1 : 0)">
+      <p class="name">
+        <span class="num">{{ ui().campaignLog.diary.chapterShort }} {{ c.chapter.number }}</span>
+        @if (c.chapter.name; as name) {
+          <span class="title">{{ locale.pick(name) }}</span>
+        }
+      </p>
+      <ol class="points" role="list">
+        @for (e of c.entries; track e.entry.id) {
+          <li>
+            <a
+              class="point"
+              [routerLink]="locale.homePath()"
+              [fragment]="anchor(e.entry.id)"
+              [class.is-done]="e.order < order()"
+              [class.is-active]="e.entry.id === active()"
+              [attr.aria-current]="e.entry.id === active() ? 'step' : null"
+            >
+              <span class="mc-visually-hidden">
+                {{ ui().campaignLog.checkpoint }} {{ pad(e.order + 1) }}:
+                {{ locale.pick(e.entry.title) }}
+              </span>
+            </a>
+          </li>
+        }
+        @if (c.chapter.openNode) {
+          <li>
+            <a
+              class="point point--open"
+              [routerLink]="locale.homePath()"
+              [fragment]="anchor(open)"
+              [class.is-active]="active() === open"
+            >
+              <span aria-hidden="true">?</span>
+              <span class="mc-visually-hidden">{{ ui().campaignLog.diary.openTitle }}</span>
+            </a>
+          </li>
+        }
+      </ol>
+      <p class="when">
+        @if (c.chapter.period; as period) {
+          <time [attr.datetime]="period.start">{{ period.start }}</time>
+          @if (period.end; as end) {
+            —
+            @if (end === 'present') {
+              {{ ui().campaignLog.present }}
+            } @else {
+              <time [attr.datetime]="end">{{ end }}</time>
+            }
+          }
+        } @else if (c.entries[0]; as first) {
+          <app-campaign-when [when]="first.entry.when" />
+        }
+      </p>
+    </div>
+  }
+</nav>

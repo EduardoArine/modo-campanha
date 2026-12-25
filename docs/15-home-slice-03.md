@@ -482,3 +482,24 @@ A timeline vertical deu lugar a uma experiência por capítulos (híbrido A + C 
 - **Texto de abertura:** revisão da tradução en.
 - **Zoom e pan:** melhoria opcional.
 - **Traduções antigas do Campaign Log:** revisão (pendência separada, D-088).
+
+## 19. Diário em rolagem (D-111, 2026-12-25)
+
+Substitui o layout da §18 (seletor de capítulos + mapa + painel). O conteúdo, as artes e as coordenadas da §18 continuam valendo.
+
+### 19.1 Componentes (`features/campaign-log/`)
+
+- `campaign-log-section`: abertura editorial, link "Pular para o contato", linha do tempo e um bloco por capítulo. Estado único: o marco em leitura (`active`), definido por um `IntersectionObserver` numa faixa estreita no meio da tela.
+- `diary-ruler`: linha do tempo (faixa por capítulo, ponto por marco, links `#m-<id>`).
+- `diary-stage`: palco preso do capítulo (cabeçalho, mapa, rota, marcos, "MARCO 03 de 05"). Decorativo no mapa (`aria-hidden`).
+- `diary-story`: história inteira do marco (época, codinome, título, imagem, parágrafos, fotos, fontes, ponte com o cartucho).
+- `diary-route.ts`: geometria da rota em unidades 160 × 90 e a fração do caminho em cada marco; `diary-view.ts`: ordem dos marcos na campanha.
+
+### 19.2 Regras
+
+- Sem JavaScript ou sem `IntersectionObserver`, todas as histórias aparecem iguais (o destaque só liga com o observador).
+- `prefers-reduced-motion`: sem transição na rota, nos marcos e no destaque.
+- A ponte só aparece para projeto que o Inventário mostra (`publication: 'approved'`).
+- O ponto em aberto não é um marco: não tem data nem conteúdo, só o convite ao contato.
+- Alvo dos saltos: `#m-<id>` fica acima da história abaixo de 1200 px, porque o palco também está preso.
+

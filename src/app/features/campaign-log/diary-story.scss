@@ -1,0 +1,121 @@
+// História de um marco (D-111): coluna de leitura. Com a seção "viva" (observador de rolagem
+// ligado), as histórias fora do meio da tela ficam mais discretas; sem JavaScript, todas iguais.
+@use 'mc' as *;
+
+:host {
+  display: block;
+  max-width: 36rem;
+  padding-inline-start: space(4);
+  border-inline-start: var(--mc-border-width-strong) solid var(--mc-border);
+  transition:
+    opacity 300ms ease-out,
+    border-color 300ms ease-out;
+}
+
+:host-context(.is-live):not(.is-active) {
+  opacity: 0.6;
+}
+
+:host(.is-active) {
+  border-color: var(--mc-accent);
+}
+
+p,
+h4,
+ul {
+  margin: 0;
+}
+
+.story {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(3);
+}
+
+// O Angular rola até a âncora descontando só o header; abaixo de 1200 o palco também está preso.
+.anchor {
+  position: absolute;
+  top: -8.5rem;
+
+  @include mq(xl) {
+    top: 0;
+  }
+}
+
+.when,
+.kind,
+.note,
+.hint {
+  @include type(caption);
+  color: var(--mc-text-muted);
+}
+
+.when {
+  display: flex;
+  gap: space(2);
+  align-items: baseline;
+}
+
+.num {
+  color: var(--mc-accent);
+}
+
+.title {
+  @include type(body);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--mc-text);
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  border: var(--mc-border-width-default) solid var(--mc-border);
+  border-radius: var(--mc-radius-sm);
+}
+
+.text {
+  @include type(body);
+  color: var(--mc-text);
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: space(2);
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--mc-radius-sm);
+  }
+}
+
+.refs {
+  display: grid;
+  gap: space(2);
+  padding: 0;
+  list-style: none;
+
+  // Títulos longos quebram linha; o ícone externo segue o fim do texto.
+  a {
+    display: inline;
+    white-space: normal;
+  }
+}
+
+.bridge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(3);
+  align-items: center;
+  margin-block-start: space(2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition: none;
+  }
+}

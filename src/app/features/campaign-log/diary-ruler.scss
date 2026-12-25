@@ -1,0 +1,106 @@
+// Linha do tempo do Diário (D-111): faixas por capítulo, pontos por marco. Só navegação.
+@use 'mc' as *;
+
+:host {
+  display: block;
+}
+
+p,
+ol {
+  margin: 0;
+}
+
+.ruler {
+  display: flex;
+  gap: space(2);
+}
+
+.band {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.name,
+.when,
+.point--open {
+  @include type(caption);
+  color: var(--mc-text-muted);
+}
+
+.name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.num {
+  color: var(--mc-accent);
+}
+
+.title {
+  display: none;
+  margin-inline-start: space(2);
+  color: var(--mc-text);
+
+  @include mq(md) {
+    display: inline;
+  }
+}
+
+.points {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-block: space(2);
+  padding: 0 space(1);
+  border-block: var(--mc-border-width-default) solid var(--mc-border);
+  list-style: none;
+  background: var(--mc-surface);
+
+  // Os pontos dividem a faixa por igual (no celular são 16 numa linha).
+  li {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+.point {
+  display: grid;
+  place-items: center;
+  height: space(6);
+  color: var(--mc-text-muted);
+  text-decoration: none;
+
+  &::before {
+    content: '';
+    width: space(2);
+    height: space(2);
+    border: var(--mc-border-width-strong) solid currentColor;
+    border-radius: var(--mc-radius-round);
+    background: var(--mc-bg);
+  }
+
+  &.is-done,
+  &.point--open.is-active {
+    color: var(--mc-accent);
+  }
+
+  &.is-active::before {
+    width: space(3);
+    height: space(3);
+    border-color: var(--mc-accent);
+    background: var(--mc-accent);
+  }
+
+  &:hover::before {
+    border-color: var(--mc-text);
+  }
+
+  &:focus-visible {
+    outline: var(--mc-border-width-strong) solid var(--mc-focus-ring);
+  }
+}
+
+.point--open::before {
+  display: none;
+}

@@ -31,6 +31,7 @@ import {
   inventoryView,
   nextInventoryState,
 } from './inventory.machine';
+import { InventoryRequest } from './inventory-request';
 import { INVENTORY_PROJECTS, INVENTORY_START } from './inventory.projects';
 import { ProjectCase } from './project-case';
 
@@ -188,6 +189,16 @@ export class ProjectInventorySection {
             : { type: 'ejected' };
       const timer = setTimeout(() => this.dispatch(event), ms);
       onCleanup(() => clearTimeout(timer));
+    });
+    // Pedido de fora (D-111): o Diário pede o cartucho de um marco; o Inventário insere e se mostra.
+    const request = inject(InventoryRequest).cartridge;
+    effect(() => {
+      const wanted = request();
+      if (!wanted || !this.projects.some((p) => p.id === wanted.id)) return;
+      untracked(() => {
+        this.choose(wanted.id);
+        this.afterRender(() => this.revealScreen(true));
+      });
     });
     // Fallback: projeto sem render do console não entra no MC-01.
     effect(() => {

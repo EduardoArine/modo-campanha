@@ -1,6 +1,6 @@
-// Diário de Campanha (D-091). Abertura editorial (cabeçalho padrão das seções + texto curto),
-// seletor de capítulos e capítulo ativo (mapa ~70% + painel ~30% a partir de 1200; empilhados
-// abaixo disso). Sem cards de jogo, sombras ou glow.
+// Diário de Campanha em rolagem (D-111). Abertura editorial, linha do tempo e um bloco por
+// capítulo: palco preso (app-diary-stage) + histórias. ≥ 1200: palco à esquerda, leitura à
+// direita; abaixo disso, o palco vira uma faixa compacta sob o header. Sem sombras ou glow.
 @use 'mc' as *;
 
 :host {
@@ -12,9 +12,8 @@
 }
 
 p,
-h3,
 h4,
-ul {
+ol {
   margin: 0;
 }
 
@@ -25,77 +24,83 @@ ul {
   color: var(--mc-text-secondary);
 }
 
-.chapters {
-  margin-top: space(6);
+.skip {
+  margin-top: space(2);
 }
 
-.active {
-  display: grid;
-  gap: var(--mc-gutter);
+.ruler {
   margin-top: space(5);
-
-  // Lado a lado só a partir de 1200, numa moldura âmbar (como na prancha): mapa ~70% e painel
-  // ~30%, com a mesma altura (o painel estica; o mapa fica no topo). Abaixo disso, o mapa ganha a largura toda e o painel desce.
-  @include mq(xl) {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
-    gap: space(3);
-    padding: space(3);
-    border: var(--mc-border-width-default) solid var(--mc-border-accent);
-    border-radius: var(--mc-radius-sm);
-  }
 }
 
-// Cabeçalho do capítulo ativo: no fluxo (< 1200); sobre o canto do mapa a partir de 1200.
-.map {
-  position: relative;
-  align-self: start;
-
-  // Lado a lado: o mapa acompanha a leitura de uma história longa no painel.
-  @include mq(xl) {
-    position: sticky;
-    top: calc(var(--mc-header-block) + #{space(4)});
-  }
-}
-
-.head {
+.chapter {
   display: grid;
-  gap: space(1);
-  margin-bottom: space(4);
+  grid-template-columns: minmax(0, 1fr);
+  gap: space(5);
+  margin-top: space(7);
 
-  // Sobre o mapa só ao lado do painel (≥ 1200); abaixo disso, acima do mapa, no fluxo.
   @include mq(xl) {
-    position: absolute;
-    z-index: 2;
-    top: 0;
-    left: 0;
-    max-width: min(46%, 26rem);
-    margin: 0;
-    padding: space(5);
-    // Só texto: cliques passam para os marcos do mapa.
-    pointer-events: none;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: space(7);
+    align-items: start;
   }
 }
 
-.eyebrow {
-  @include type(label);
-  color: var(--mc-accent);
-}
+.stories {
+  display: grid;
+  gap: space(7);
+  min-width: 0;
+  padding: 0;
+  list-style: none;
 
-.name {
-  @include type(title-l);
-  color: var(--mc-text);
-
-  &:focus {
-    outline: none;
+  // A última história ainda cruza o meio da tela com o palco preso ao lado.
+  @include mq(xl) {
+    padding-bottom: 20vh;
   }
 }
 
-.signature {
-  @include type(body-s);
-  color: var(--mc-text-secondary);
-}
-
-.context {
+.kind {
   @include type(caption);
   color: var(--mc-text-muted);
+}
+
+.closing-text {
+  @include type(body);
+  color: var(--mc-text);
+}
+
+.closing {
+  display: grid;
+  gap: space(1);
+  max-width: 36rem;
+  padding-top: space(3);
+  border-top: var(--mc-border-width-default) solid var(--mc-border-subtle);
+}
+
+// Ponto em aberto: cartão tracejado, como o "?" do mapa.
+.next {
+  position: relative;
+  display: grid;
+  gap: space(3);
+  max-width: 36rem;
+  padding: space(5);
+  border: var(--mc-border-width-default) dashed var(--mc-border-accent);
+  border-radius: var(--mc-radius-sm);
+  background: var(--mc-surface);
+}
+
+.next-title {
+  @include type(body);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--mc-text);
+}
+
+.anchor {
+  position: absolute;
+  top: -8.5rem;
+
+  @include mq(xl) {
+    top: 0;
+  }
 }

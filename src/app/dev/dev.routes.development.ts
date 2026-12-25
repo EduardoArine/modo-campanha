@@ -9,14 +9,9 @@ const loadDesignSystem = () =>
 const loadInventoryLab = () =>
   import('./inventory-lab/inventory-lab-page').then((m) => m.InventoryLabPage);
 
-// Protótipo do Diário de Campanha em rolagem: checkpoint visual, nunca em produção.
-const loadDiaryLab = () => import('./diary-lab/diary-lab-page').then((m) => m.DiaryLabPage);
-
 export const DEV_ROUTES: Routes = [
   { path: 'dev/design-system', loadComponent: loadDesignSystem },
   { path: 'en/dev/design-system', loadComponent: loadDesignSystem },
   { path: 'dev/inventory-lab', loadComponent: loadInventoryLab },
   { path: 'en/dev/inventory-lab', loadComponent: loadInventoryLab },
-  { path: 'dev/diary-lab', loadComponent: loadDiaryLab },
-  { path: 'en/dev/diary-lab', loadComponent: loadDiaryLab },
 ];

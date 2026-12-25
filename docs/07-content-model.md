@@ -202,6 +202,7 @@ interface CampaignLogChapterEntry {
   story: Localized<readonly string[]>; // história completa, em parágrafos
   photos?: readonly CampaignLogPhoto[]; // fotos reais citadas na história
   links?: readonly CampaignLogLink[]; // referências públicas que comprovam o checkpoint
+  project?: string; // id do projeto do Inventário que o marco conta (ponte "Inserir cartucho", D-111)
 }
 
 interface CampaignLogChapter {
@@ -214,6 +215,7 @@ interface CampaignLogChapter {
   entries: readonly CampaignLogChapterEntry[];
   closing?: Localized; // frase após CHECKPOINT COMPLETE (ano = period.end)
   ongoing?: boolean; // em andamento: fechamento = CURRENT QUEST — EM ANDAMENTO, sem ano
+  openNode?: CampaignLogMapPosition; // ponto em aberto ("?") depois do último marco, só em capítulo em andamento (D-111)
 }
 ```
 

@@ -188,20 +188,19 @@ export const UI_PT_BR = {
       record: 'REGISTRO BIBLIOGRÁFICO',
       academic: 'DOCUMENTO ACADÊMICO',
     },
-    story: { open: 'Ler a história completa', close: 'Recolher a história' },
-    // Diário de Campanha: mapa por capítulos (D-091).
+    // Diário de Campanha em rolagem (D-111).
     diary: {
       chapterShort: 'CAP.',
       of: 'de',
-      milestones: 'MARCOS',
-      inConstruction: 'EM CONSTRUÇÃO',
-      selected: 'SELECIONADO',
-      chapters: 'Capítulos do diário',
-      map: 'Mapa do capítulo',
-      list: 'Marcos do capítulo',
-      previous: 'Marco anterior',
-      next: 'Próximo marco',
-      nextChapter: 'Próximo capítulo',
+      ruler: 'Linha do tempo da campanha',
+      skip: 'Pular para o contato',
+      insert: 'Inserir cartucho',
+      insertHint: 'O lado técnico deste projeto está no Inventário de projetos.',
+      // Ponto em aberto do último capítulo. PROPOSTA, aguardando a aprovação do Eduardo.
+      openTitle: 'Próximo marco: ?',
+      openText:
+        'Este capítulo ainda está sendo escrito. Se alguma coisa desta jornada conversou com você, o próximo marco pode começar com uma mensagem sua.',
+      openAction: 'Fale comigo',
     },
   },
   // Único detalhe MC-01 do encerramento (D-052).

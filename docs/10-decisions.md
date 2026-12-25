@@ -1800,3 +1800,17 @@ Status possíveis: `Aceita` · `Proposta` · `Substituída` · `Rejeitada`
 - **O que fica:** o teaser da Hero e do MC-001 (D-068) não muda; SYSTEM HORIZON continua sendo o MC-001, como experiência narrativa em demonstração. A branch `feat/system-horizon-mvp` fica no repositório como histórico, sem merge, junto com as dos minijogos. `docs/23` passa a ser histórico.
 - **Consequências:** o personagem definitivo do teaser deixa de ser urgente (o provisório está aprovado para a publicação, D-084); a FASE 6 (segredos) e o Progress (`docs/26`) não dependem mais do jogo e continuam sem decisão.
 - **Status:** decidido.
+
+## D-111 — Diário de Campanha em rolagem
+
+- **Data:** 2026-12-25
+- **Contexto:** o Diário (D-091) guardava o melhor conteúdo do site atrás de cliques: 15 histórias, uma visível por vez, lidas numa coluna estreita depois de escolher capítulo, marco e "Ler a história completa". O capítulo 02 repetia projetos do Inventário sem ligação entre os dois.
+- **Decisão do Eduardo:** levar para a Home o formato do protótipo (`/dev/diary-lab`, removido depois da aprovação), com quatro mudanças:
+  1. **Leitura em rolagem.** Todas as histórias na página, inteiras, na ordem. O palco de cada capítulo (cabeçalho + mapa 16:9) fica preso enquanto as histórias passam; a rota se pinta até o marco que cruza o meio da tela. Abaixo de 1200 px o palco é uma faixa compacta sob o header (mini mapa + capítulo).
+  2. **Linha do tempo** no lugar do seletor de capítulos: uma faixa por capítulo, um ponto por marco, cada ponto um link para a história. Sem escala de anos, porque parte dos marcos só tem época.
+  3. **Ponte com o Inventário.** Marco de projeto publicado ganha o botão "Inserir cartucho MC-NNN" (`CampaignLogChapterEntry.project`); o Inventário insere o cartucho e se mostra (`InventoryRequest`). É a única mudança no Inventário congelado, por pedido.
+  4. **Ponto em aberto.** O capítulo em andamento termina num "?" no mapa (`CampaignLogChapter.openNode`) e num cartão "Próximo marco: ?" que convida ao contato por e-mail.
+- **O que não muda:** conteúdo canônico (D-074), artes, coordenadas dos marcos, fechamentos de capítulo, regras de honestidade (sem status, cadeado ou progresso; nenhuma data inferida). O mapa passa a ser decorativo (`aria-hidden`); a navegação está na linha do tempo e a leitura, nas histórias.
+- **Consequências:** a Home fica bem mais longa (a seção passa de cerca de 950 px para cerca de 15 mil no desktop); por isso o Diário abre com o link "Pular para o contato". Cada capítulo tem um tom de luz por filtro CSS sobre a arte atual (simulação de "um mundo por capítulo"; mapas novos dependem de arte do Eduardo). "Ver no Diário" a partir do dossiê do cartucho fica para depois (mexe dentro do CRT congelado).
+- **Aguardando o Eduardo:** o texto do cartão "Próximo marco: ?" e os tons por capítulo.
+- **Status:** implementado; publicação depende da autorização do Eduardo.

@@ -1,0 +1,74 @@
+@let e = entry();
+<article class="story" [attr.aria-labelledby]="anchor(e.id) + '-title'">
+  <!-- Alvo dos saltos da linha do tempo (fica acima da história quando o palco está preso). -->
+  <span class="anchor" [id]="anchor(e.id)"></span>
+  <p class="when">
+    <span class="num">{{ pad(index() + 1) }}</span>
+    <app-campaign-when [when]="e.when" />
+    <!-- O codinome só aparece quando acrescenta algo ao título (D-098). -->
+    @if (codename(); as code) {
+      <span class="code">· {{ code }}</span>
+    }
+  </p>
+  <h4 class="title" [id]="anchor(e.id) + '-title'">{{ locale.pick(e.title) }}</h4>
+  @if (e.image; as image) {
+    <img
+      class="image"
+      [src]="image.src"
+      [attr.srcset]="image.srcset ?? null"
+      sizes="(min-width: 1200px) 480px, (min-width: 768px) 576px, 100vw"
+      [width]="image.width"
+      [height]="image.height"
+      [alt]="locale.pick(image.alt)"
+      loading="lazy"
+      decoding="async"
+    />
+  }
+  @for (paragraph of locale.pick(e.story); track $index) {
+    <p class="text">{{ paragraph }}</p>
+  }
+  @if (e.photos; as photos) {
+    <!-- Fotos reais como evidência documental (proporção original, sem filtro). -->
+    <div class="photos">
+      @for (photo of photos; track photo.src) {
+        <img
+          [src]="photo.src"
+          [srcset]="photo.srcset"
+          sizes="(min-width: 768px) 280px, 50vw"
+          [width]="photo.width"
+          [height]="photo.height"
+          [alt]="locale.pick(photo.alt)"
+          loading="lazy"
+          decoding="async"
+        />
+      }
+    </div>
+  }
+  @if (e.links; as links) {
+    <!-- Referências externas verificáveis (tipo + título + contexto), em nova aba. -->
+    <ul class="refs" role="list">
+      @for (link of links; track link.url; let r = $index) {
+        <li>
+          @if (r === 0 || links[r - 1].kind !== link.kind) {
+            <p class="kind">{{ ui().campaignLog.links[link.kind] }}</p>
+          }
+          <a mcAction="text" [href]="link.url" target="_blank" rel="noopener noreferrer">
+            {{ locale.pick(link.label) }} <mc-icon name="external" />
+            <span class="mc-visually-hidden">{{ ui().a11y.newTab }}</span>
+          </a>
+          @if (link.note; as note) {
+            <p class="note">{{ locale.pick(note) }}</p>
+          }
+        </li>
+      }
+    </ul>
+  }
+  @if (project(); as p) {
+    <p class="bridge">
+      <button mcAction="secondary" type="button" (click)="insert.emit(p.id)">
+        {{ ui().campaignLog.diary.insert }} {{ p.serial }} <mc-icon name="chevron-right" />
+      </button>
+      <span class="hint">{{ ui().campaignLog.diary.insertHint }}</span>
+    </p>
+  }
+</article>

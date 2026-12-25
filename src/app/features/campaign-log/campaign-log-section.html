@@ -1,71 +1,80 @@
-<section id="campaign-log" class="mc-page-grid section" aria-labelledby="campaign-log-title">
+<section
+  id="campaign-log"
+  class="mc-page-grid section"
+  [class.is-live]="live()"
+  aria-labelledby="campaign-log-title"
+>
   <mc-section-header [heading]="ui().sections.campaignLog" headingId="campaign-log-title" />
   <p class="intro">{{ locale.pick(intro) }}</p>
+  <!-- O Diário é longo: quem só quer o contato não precisa atravessá-lo. -->
+  <p class="skip">
+    <a mcAction="text" [routerLink]="locale.homePath()" fragment="final-checkpoint">
+      {{ ui().campaignLog.diary.skip }} <mc-icon name="chevron-right" />
+    </a>
+  </p>
 
-  @let active = chapter();
+  <app-diary-ruler class="ruler" [chapters]="chapters" [active]="active()" [order]="order()" />
 
-  <!-- Seletor de capítulos (C): escolha rápida, sem mover a página. -->
-  <app-diary-chapters
-    class="chapters"
-    [chapters]="chapters"
-    [selected]="active.id"
-    (choose)="selectChapter($event)"
-  />
+  @for (c of chapters; track c.chapter.id) {
+    <div class="chapter">
+      <app-diary-stage [chapter]="c.chapter" [index]="indexIn(c)" />
 
-  <!-- Capítulo ativo (A): mapa + painel de leitura, do mesmo estado. -->
-  <div class="active" id="diary-chapter">
-    <div class="map">
-      <!-- Cabeçalho do capítulo: sobre o mapa (≥ 768, com véu de leitura); acima dele no mobile. -->
-      <header class="head">
-        <p class="eyebrow">
-          {{ ui().campaignLog.chapter }} {{ active.number }}
-          @if (active.period; as period) {
-            ·
-            <time [attr.datetime]="period.start">{{ period.start }}</time>
-            @if (period.end; as end) {
-              —
-              @if (end === 'present') {
-                {{ ui().campaignLog.present }}
-              } @else {
-                <time [attr.datetime]="end">{{ end }}</time>
+      <!-- Histórias inteiras, na ordem, sem botão de abrir. -->
+      <ol class="stories" role="list">
+        @for (e of c.entries; track e.entry.id) {
+          <li>
+            <app-diary-story
+              [entry]="e.entry"
+              [index]="e.index"
+              [active]="e.entry.id === active()"
+              (insert)="insert($event)"
+            />
+          </li>
+        }
+        @if (c.chapter.openNode) {
+          <li>
+            <!-- Ponto em aberto (D-111): o fim da leitura vira o convite ao contato. -->
+            <article
+              class="next"
+              [attr.data-entry]="open"
+              [class.is-active]="active() === open"
+              [attr.aria-labelledby]="anchor(open) + '-title'"
+            >
+              <span class="anchor" [id]="anchor(open)"></span>
+              <p class="kind">{{ ui().campaignLog.ongoing }}</p>
+              <h4 class="next-title" [id]="anchor(open) + '-title'">
+                {{ ui().campaignLog.diary.openTitle }}
+              </h4>
+              @if (c.chapter.closing; as closing) {
+                <p class="closing-text">{{ locale.pick(closing) }}</p>
               }
+              <p class="closing-text">{{ ui().campaignLog.diary.openText }}</p>
+              @if (mail) {
+                <p>
+                  <a mcAction="primary" [href]="mail">{{ ui().campaignLog.diary.openAction }}</a>
+                </p>
+              }
+            </article>
+          </li>
+        } @else if (c.chapter.closing || c.chapter.ongoing) {
+          <li class="closing" [class.is-ongoing]="c.chapter.ongoing">
+            <!-- Fechamento do capítulo: MARCO CONCLUÍDO + ano final, ou a missão em andamento. -->
+            <p class="kind">
+              @if (c.chapter.ongoing) {
+                {{ ui().campaignLog.ongoing }}
+              } @else {
+                {{ ui().campaignLog.complete }}
+                @if (c.chapter.period?.end; as end) {
+                  — <time [attr.datetime]="end">{{ end }}</time>
+                }
+              }
+            </p>
+            @if (c.chapter.closing; as closing) {
+              <p class="closing-text">{{ locale.pick(closing) }}</p>
             }
-          }
-        </p>
-        <h3 class="name" id="diary-chapter-title" tabindex="-1">
-          @if (active.name; as name) {
-            {{ locale.pick(name) }}
-          } @else {
-            {{ ui().campaignLog.chapter }} {{ active.number }}
-          }
-        </h3>
-        @if (active.signature; as signature) {
-          <p class="signature">{{ locale.pick(signature) }}</p>
+          </li>
         }
-        @if (active.context; as context) {
-          <p class="context">{{ locale.pick(context) }}</p>
-        }
-      </header>
-      <app-diary-map
-        [chapter]="active"
-        [selected]="selectedId()"
-        (choose)="selectMilestone($event)"
-      />
+      </ol>
     </div>
-    <!-- Mobile: lista de marcos entre o mini mapa e o painel. -->
-    <app-diary-milestones
-      class="list"
-      [entries]="active.entries"
-      [selected]="selectedId()"
-      (choose)="selectMilestone($event)"
-    />
-    <app-diary-milestone
-      class="panel"
-      [chapter]="active"
-      [index]="index()"
-      [next]="next()"
-      (step)="step($event)"
-      (openChapter)="selectChapter($event, true)"
-    />
-  </div>
+  }
 </section>
