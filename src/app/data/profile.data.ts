@@ -5,8 +5,8 @@ import { PlayerProfile } from '../models';
 export const PLAYER_PROFILE: PlayerProfile = {
   name: 'Eduardo Arine',
   role: {
-    'pt-BR': 'Desenvolvedor de Produtos Digitais',
-    en: 'Digital Product Developer',
+    'pt-BR': 'Engenheiro de Software',
+    en: 'Software Engineer',
   },
   focusLine: {
     'pt-BR': 'IA • Produto • Desenvolvimento • Gamificação',
@@ -54,11 +54,11 @@ export const PLAYER_PROFILE: PlayerProfile = {
   // saiu da jornada em D-102 (fica na linha XP e no selo, logo ao lado).
   journey: {
     'pt-BR': [
-      'Sou desenvolvedor de produtos digitais e atuo na interseção entre tecnologia, produto, desenvolvimento e gamificação.',
+      'Sou engenheiro de software e atuo na interseção entre tecnologia, produto, desenvolvimento e gamificação.',
       'Acredito em soluções que unem pessoas, tecnologia e propósito, gerando impacto real e experiências que fazem sentido.',
     ],
     en: [
-      "I'm a digital product developer working at the intersection of technology, product, development, and gamification.",
+      "I'm a software engineer working at the intersection of technology, product, development, and gamification.",
       'I believe in solutions that bring people, technology, and purpose together, creating real impact and meaningful experiences.',
     ],
   },

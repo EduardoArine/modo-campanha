@@ -6,7 +6,7 @@ Uma carreira apresentada como uma campanha de videogame: desenvolvimento, IA, pr
 
 ## Sobre
 
-Portfólio profissional gamificado de **Eduardo Arine**, Desenvolvedor de Produtos Digitais com mais de 10 anos em tecnologia e formação em Tecnologia em Jogos Digitais.
+Portfólio profissional gamificado de **Eduardo Arine**, Engenheiro de Software com mais de 10 anos em tecnologia e formação em Tecnologia em Jogos Digitais.
 
 Projetos viram cartuchos, a trajetória vira um log de campanha e as competências formam um loadout de habilidades. Tudo real, só que na linguagem dos games.
 

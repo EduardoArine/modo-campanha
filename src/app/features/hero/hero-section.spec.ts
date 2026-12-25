@@ -32,7 +32,7 @@ describe('HeroSection', () => {
     const el = await renderAt('/');
     const links = Array.from(el.querySelectorAll<HTMLAnchorElement>('.actions a'));
 
-    expect(el.querySelector('.role')?.textContent).toBe('Desenvolvedor de Produtos Digitais');
+    expect(el.querySelector('.role')?.textContent).toBe('Engenheiro de Software');
     expect(el.querySelector('.motto')?.textContent).toBe('XP real, sem personagem.');
     expect(links[0].getAttribute('href')).toBe('/#player-status');
     expect(links[0].classList).toContain('mc-action--primary');
