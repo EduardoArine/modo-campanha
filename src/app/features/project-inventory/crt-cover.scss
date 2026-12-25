@@ -130,6 +130,10 @@ ul {
   color: var(--mc-text);
 }
 
+.short {
+  display: none;
+}
+
 .actions {
   display: flex;
   flex-wrap: nowrap;
@@ -157,7 +161,15 @@ ul {
     display: none;
   }
 
-  // Duas ações lado a lado, compactas.
+  // Duas ações lado a lado, compactas; a segunda usa o rótulo curto para caber no vidro.
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+
   .actions {
     flex-wrap: nowrap;
 
@@ -179,5 +191,12 @@ ul {
 @media (prefers-reduced-motion: reduce) {
   :host {
     animation: none;
+  }
+}
+
+// Vidro muito estreito (celular de 360 px): ações ainda mais compactas, dentro da margem da capa.
+@container (max-width: 320px) {
+  .actions > * {
+    padding-inline: space(2);
   }
 }

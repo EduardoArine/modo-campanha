@@ -147,6 +147,8 @@ export const UI_PT_BR = {
     },
     teaser: {
       play: 'Reproduzir demonstração',
+      // Rótulo curto da capa no vidro estreito (celular); o nome acessível segue o completo.
+      playShort: 'Demonstração',
       pause: 'Pausar demonstração',
       unavailable: 'DEMONSTRAÇÃO INDISPONÍVEL',
     },

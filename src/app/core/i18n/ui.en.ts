@@ -139,6 +139,7 @@ export const UI_EN: UiDictionary = {
     },
     teaser: {
       play: 'Play teaser',
+      playShort: 'Teaser',
       pause: 'Pause teaser',
       unavailable: 'TEASER UNAVAILABLE',
     },
