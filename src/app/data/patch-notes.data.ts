@@ -23,8 +23,8 @@ export const PATCH_NOTES: readonly PatchNote[] = [
     changes: [
       {
         'pt-BR':
-          'Diário de Campanha em rolagem: todas as histórias na página, com o mapa de cada capítulo acompanhando a leitura, uma linha do tempo e um atalho de cada projeto para o seu cartucho.',
-        en: 'Scrolling Campaign Log: every story on the page, with each chapter map following the reading, a timeline, and a shortcut from each project to its cartridge.',
+          'Diário de Campanha em rolagem: todas as histórias na página, com o mapa de cada capítulo acompanhando a leitura, uma linha do tempo e atalhos de ida e volta entre cada projeto e o seu cartucho.',
+        en: 'Scrolling Campaign Log: every story on the page, with each chapter map following the reading, a timeline, and shortcuts both ways between each project and its cartridge.',
       },
       {
         'pt-BR': 'Speedrun: a campanha inteira em uma tela, para quem tem 30 segundos.',
