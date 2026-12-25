@@ -1780,4 +1780,4 @@ Status possíveis: `Aceita` · `Proposta` · `Substituída` · `Rejeitada`
 - **Rodapé:** ganhou um link de texto, "Notas de atualização", a única entrada da página (o rodapé estava congelado, D-052; mudança a pedido). O mesmo rodapé fecha a página de notas.
 - **Técnica:** as duas rotas são pré-renderizadas; título e descrição próprios no `LocaleService`; o pós-build do Pages grava canonical, hreflang e og:url da página, uma cópia `patch-notes.html` e as duas URLs no `sitemap.xml`. O caminho é o mesmo nos dois idiomas ("patch notes" como nome próprio da página no endereço; o título em português é "NOTAS DE ATUALIZAÇÃO").
 - **Validação:** 203 testes, Prettier, `build:gh-pages` (4 rotas pré-renderizadas) e pós-build; página aberta no navegador sob `/modo-campanha/` a 1440 px e 390 px: troca de idioma, volta à Home, link do rodapé e nav do header, sem erros no console.
-- **Status:** implementado na branch `feat/patch-notes`; aguardando a revisão do Eduardo, sem merge e sem deploy.
+- **Status:** publicado em 2026-12-25, a pedido do Eduardo, que revisa direto na página; os textos das notas seguem como proposta até a aprovação dele.

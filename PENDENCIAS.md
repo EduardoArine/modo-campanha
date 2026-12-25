@@ -17,6 +17,7 @@ Estado: `main` publicada com a D-102 e o filtro CRT (D-105). Publicados em 2026-
 
 ## 1. Publicar (deploy)
 
+- [x] Publicado em 2026-12-25: página de notas de atualização (D-108). Falta você conferir no ar.
 - [x] Publicado em 2026-12-25 (PR #14): botões da capa do MC-001 no celular e verificação automática de PRs (`ci.yml`).
 - [x] Publicado em 2026-12-25 (PR #12): speedrun e comentários do desenvolvedor (D-106). Falta você conferir no ar.
 - [x] Publicado em 2026-12-23: filtro CRT leve no site inteiro (D-105). Falta você conferir no ar, no computador e no celular.
@@ -45,7 +46,7 @@ Estado: `main` publicada com a D-102 e o filtro CRT (D-105). Publicados em 2026-
 
 ## 4. Conteúdo (textos seus)
 
-- [ ] **Notas de atualização (D-108):** revisar os textos de `src/app/data/patch-notes.data.ts` (pt e en). Em revisão na branch `feat/patch-notes`, sem merge e sem deploy. A cada publicação, acrescentar a entrada no topo.
+- [ ] **Notas de atualização (D-108):** revisar os textos de `src/app/data/patch-notes.data.ts` (pt e en). Publicadas em 2026-12-25. A cada publicação, acrescentar a entrada no topo.
 
 - [ ] **Comentários do desenvolvedor (D-106):** revisar os seis textos de `src/app/data/commentary.data.ts` (pt e en); falam na sua voz.
 - [ ] **Prova real dos projetos:** telas, vídeos e links que você puder publicar, por cartucho (o Aedes Revenge rodando seria o mais forte). Nada confidencial da Comunidade ON.
