@@ -124,6 +124,8 @@ npm test -- --watch=false # testes (Vitest)
 npx prettier --check "src/**/*.{ts,html,scss}"
 ```
 
+CI: `.github/workflows/ci.yml` roda Prettier, testes e `build:gh-pages` em cada pull request para a `main`; não publica nada.
+
 Deploy: `.github/workflows/deploy-pages.yml`, **disparo manual** (`workflow_dispatch`); pós-build em `scripts/pages-postbuild.mjs` (404, `/en` em inglês, canonical/hreflang, sitemap, D-084). Requer Settings → Pages → Source: GitHub Actions.
 
 ## Roadmap e fase atual

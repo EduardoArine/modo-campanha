@@ -60,9 +60,12 @@
         mcAction="secondary"
         type="button"
         aria-controls="project-viewer"
+        [attr.aria-label]="ui().inventory.teaser.play"
         (click)="playTeaser.emit()"
       >
-        <mc-icon name="play" /> {{ ui().inventory.teaser.play }}
+        <mc-icon name="play" />
+        <span class="long">{{ ui().inventory.teaser.play }}</span>
+        <span class="short">{{ ui().inventory.teaser.playShort }}</span>
       </button>
     }
   </div>
