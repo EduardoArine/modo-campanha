@@ -1781,3 +1781,14 @@ Status possíveis: `Aceita` · `Proposta` · `Substituída` · `Rejeitada`
 - **Técnica:** as duas rotas são pré-renderizadas; título e descrição próprios no `LocaleService`; o pós-build do Pages grava canonical, hreflang e og:url da página, uma cópia `patch-notes.html` e as duas URLs no `sitemap.xml`. O caminho é o mesmo nos dois idiomas ("patch notes" como nome próprio da página no endereço; o título em português é "NOTAS DE ATUALIZAÇÃO").
 - **Validação:** 203 testes, Prettier, `build:gh-pages` (4 rotas pré-renderizadas) e pós-build; página aberta no navegador sob `/modo-campanha/` a 1440 px e 390 px: troca de idioma, volta à Home, link do rodapé e nav do header, sem erros no console.
 - **Status:** publicado em 2026-12-25, a pedido do Eduardo, que revisa direto na página; os textos das notas seguem como proposta até a aprovação dele.
+
+## D-109 — Título profissional: Engenheiro de Software
+
+- **Data:** 2026-12-25
+- **Decisão do Eduardo:** trocar "Desenvolvedor de Produtos Digitais" por **"Engenheiro de Software"** (en: "Software Engineer"), sem "Sênior". O título anterior não é um cargo que o mercado reconhece.
+- **Onde mudou:** `PlayerProfile.role` (Hero, Status do Jogador, speedrun), a primeira frase de "Sobre a jornada" ("Sou engenheiro de software e atuo na interseção…"), o texto alternativo da imagem de compartilhamento e as duas imagens `og-image-*.png`, geradas de novo por `render-og.mjs` (só o título muda). `README.md` e `CLAUDE.md` acompanham.
+- **Linha de foco:** de "IA • Produto • Desenvolvimento • Gamificação" para **"Produto • IA aplicada • Gamificação"** (en: "Product • Applied AI • Gamification"); "Desenvolvimento" ficou redundante com o título. Aprovada pelo Eduardo.
+- **O que não mudou:** o resumo da Hero e a descrição do site, que falam de produtos digitais como área de atuação, não como cargo. Hero e Player Status estavam congelados; só o texto mudou, a pedido.
+- **Fora do repositório:** os dois PDFs do currículo trazem o título antigo no cabeçalho; são arquivos do Eduardo, que os exporta de novo. Os docs históricos (`docs/02`, `docs/12`, `docs/15`) ficam como registro da época.
+- **Validação:** 203 testes, Prettier e `build`; título conferido no HTML pré-renderizado de `/` e `/en`.
+- **Status:** aprovado pelo Eduardo e publicado em 2026-12-25.

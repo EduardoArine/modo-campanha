@@ -32,7 +32,7 @@ describe('HeroSection', () => {
     const el = await renderAt('/');
     const links = Array.from(el.querySelectorAll<HTMLAnchorElement>('.actions a'));
 
-    expect(el.querySelector('.role')?.textContent).toBe('Desenvolvedor de Produtos Digitais');
+    expect(el.querySelector('.role')?.textContent).toBe('Engenheiro de Software');
     expect(el.querySelector('.motto')?.textContent).toBe('XP real, sem personagem.');
     expect(links[0].getAttribute('href')).toBe('/#player-status');
     expect(links[0].classList).toContain('mc-action--primary');
@@ -53,9 +53,7 @@ describe('HeroSection', () => {
     expect(el.querySelector('.eyebrow')?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
       'MC-01 PROFESSIONAL PORTFOLIO',
     );
-    expect(el.querySelector('.focus')?.textContent).toBe(
-      'AI • Product • Development • Gamification',
-    );
+    expect(el.querySelector('.focus')?.textContent).toBe('Product • Applied AI • Gamification');
     expect(el.querySelector('.motto')?.textContent).toBe('Real XP. No persona.');
     expect(el.querySelector('.actions a')?.textContent).toContain('Explore the campaign');
     expect(el.querySelector('.actions a')?.getAttribute('href')).toBe('/en#player-status');

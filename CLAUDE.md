@@ -28,7 +28,7 @@ Guia para qualquer sessão de IA que trabalhe neste repositório. Leia inteiro a
 
 ## Quem é Eduardo
 
-Desenvolvedor de Produtos Digitais com mais de 10 anos em tecnologia. Formado em Tecnologia em Jogos Digitais pela FATEC Americana. Atua com frontend e backend (Angular, TypeScript, C#, .NET), IA aplicada ao desenvolvimento, UX, produto e gamificação. Campanha atual: construção da **Comunidade On**. Tem projetos pessoais ligados a games (ex.: *Paco: 23 Horas para a Última Vela*).
+Engenheiro de Software com mais de 10 anos em tecnologia. Formado em Tecnologia em Jogos Digitais pela FATEC Americana. Atua com frontend e backend (Angular, TypeScript, C#, .NET), IA aplicada ao desenvolvimento, UX, produto e gamificação. Campanha atual: construção da **Comunidade On**. Tem projetos pessoais ligados a games (ex.: *Paco: 23 Horas para a Última Vela*).
 
 Fatos além destes **não devem ser presumidos**: pergunte.
 

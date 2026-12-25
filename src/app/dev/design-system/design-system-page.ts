@@ -61,7 +61,7 @@ export class DesignSystemPage {
     { role: 'system', sample: 'MC · MC-01 · MC-CART · ON-001' },
     { role: 'label', sample: 'Origin · XP · Current Campaign' },
     { role: 'name', sample: 'Eduardo Arine' },
-    { role: 'title-l', sample: 'Desenvolvedor de Produtos Digitais' },
+    { role: 'title-l', sample: 'Engenheiro de Software' },
     { role: 'title-m', sample: 'XP real, sem personagem.' },
     { role: 'body-l', sample: 'Ação, coração e opção: ã á é í ó ú ç ê ô õ à â.' },
     { role: 'body', sample: 'Texto corrido em IBM Plex Sans, no máximo 65 caracteres por linha.' },

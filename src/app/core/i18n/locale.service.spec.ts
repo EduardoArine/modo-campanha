@@ -52,7 +52,7 @@ describe('LocaleService', () => {
     expect(og('og:description')).toContain("Eduardo Arine's professional portfolio");
     expect(og('og:image')).toBe(new URL('og-image-en.png', base).href);
     expect(og('og:image:alt')).toBe(
-      'Modo Campanha — Eduardo Arine, Digital Product Developer, with the MC-001 cartridge.',
+      'Modo Campanha — Eduardo Arine, Software Engineer, with the MC-001 cartridge.',
     );
 
     await harness.navigateByUrl('/');
@@ -61,7 +61,7 @@ describe('LocaleService', () => {
     expect(og('og:locale')).toBe('pt_BR');
     expect(og('og:locale:alternate')).toBe('en_US');
     expect(og('og:image')).toBe(new URL('og-image-pt-BR.png', base).href);
-    expect(og('og:image:alt')).toContain('Desenvolvedor de Produtos Digitais');
+    expect(og('og:image:alt')).toContain('Engenheiro de Software');
     expect(head.querySelectorAll('meta[property="og:image"]').length).toBe(1);
     expect(head.querySelectorAll('link[rel="canonical"]').length).toBe(1);
   });

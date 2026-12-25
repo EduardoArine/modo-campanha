@@ -17,6 +17,7 @@ Estado: `main` publicada com a D-102 e o filtro CRT (D-105). Publicados em 2026-
 
 ## 1. Publicar (deploy)
 
+- [x] Publicado em 2026-12-25: título "Engenheiro de Software" e nova linha de foco (D-109). Falta você conferir no ar.
 - [x] Publicado em 2026-12-25: página de notas de atualização (D-108). Falta você conferir no ar.
 - [x] Publicado em 2026-12-25 (PR #14): botões da capa do MC-001 no celular e verificação automática de PRs (`ci.yml`).
 - [x] Publicado em 2026-12-25 (PR #12): speedrun e comentários do desenvolvedor (D-106). Falta você conferir no ar.
@@ -45,6 +46,8 @@ Estado: `main` publicada com a D-102 e o filtro CRT (D-105). Publicados em 2026-
 - [ ] **Progress e XP de campanha:** proposta em `docs/26-progress-xp.md`, aguardando sua decisão.
 
 ## 4. Conteúdo (textos seus)
+
+- [ ] **Título "Engenheiro de Software" (D-109):** exportar de novo os dois PDFs do currículo (`public/assets/cv/`), que ainda dizem "Desenvolvedor de Produtos Digitais" no cabeçalho; atualizar o título no LinkedIn e passar o site no Post Inspector para renovar a prévia.
 
 - [ ] **Notas de atualização (D-108):** revisar os textos de `src/app/data/patch-notes.data.ts` (pt e en). Publicadas em 2026-12-25. A cada publicação, acrescentar a entrada no topo.
 

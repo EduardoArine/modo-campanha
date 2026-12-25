@@ -15,7 +15,7 @@ export interface PatchNote {
 export const PATCH_NOTES: readonly PatchNote[] = [
   {
     date: '2026-12-25',
-    decisions: ['D-106', 'D-108'],
+    decisions: ['D-106', 'D-108', 'D-109'],
     title: { 'pt-BR': 'Speedrun, comentários e notas', en: 'Speedrun, commentary, and notes' },
     changes: [
       {
@@ -26,6 +26,10 @@ export const PATCH_NOTES: readonly PatchNote[] = [
         'pt-BR':
           'Comentários do desenvolvedor: um modo que mostra as decisões por trás de cada seção.',
         en: 'Developer commentary: a mode that shows the decisions behind each section.',
+      },
+      {
+        'pt-BR': 'Novo título profissional: Engenheiro de Software.',
+        en: 'New professional title: Software Engineer.',
       },
       {
         'pt-BR': 'Esta página de notas de atualização.',

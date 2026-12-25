@@ -1,15 +1,14 @@
 import { UiDictionary } from './ui.pt-BR';
 
 // Dicionário de UI em inglês. Chave faltando ou sobrando quebra o build.
-// Traduções aprovadas: "Real XP. No persona.", "Digital Product Developer", "Explore the campaign",
+// Traduções aprovadas: "Real XP. No persona.", "Software Engineer", "Explore the campaign",
 // "Résumé" (ação mais descritiva futura: "View résumé"). Refináveis na FASE 7.
 export const UI_EN: UiDictionary = {
   meta: {
     title: 'Modo Campanha — Eduardo Arine',
     description:
       "Eduardo Arine's professional portfolio: a career in development, AI, digital products and gamification, presented as a video game campaign.",
-    imageAlt:
-      'Modo Campanha — Eduardo Arine, Digital Product Developer, with the MC-001 cartridge.',
+    imageAlt: 'Modo Campanha — Eduardo Arine, Software Engineer, with the MC-001 cartridge.',
   },
   language: {
     switcherLabel: 'Language',
