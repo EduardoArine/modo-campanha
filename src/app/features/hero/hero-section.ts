@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { LocaleService } from '../../core/i18n';
+import { ModesService } from '../../core/modes/modes.service';
 import { PLAYER_PROFILE, SOCIAL_LINKS } from '../../data';
 import { McAction, McIcon } from '../../shared/ui';
 import { HeroScene } from './hero-scene';
@@ -24,6 +25,7 @@ import { HeroScene } from './hero-scene';
 export class HeroSection {
   protected readonly locale = inject(LocaleService);
   protected readonly ui = this.locale.ui;
+  protected readonly modes = inject(ModesService);
   protected readonly profile = PLAYER_PROFILE;
 
   /** Ações secundárias: só links reais (GitHub, LinkedIn). Currículo fica no header. */

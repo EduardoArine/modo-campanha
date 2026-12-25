@@ -15,6 +15,10 @@
         <a mcAction [routerLink]="locale.homePath()" fragment="player-status">
           {{ ui().cta.explore }} <mc-icon name="arrow-down" />
         </a>
+        <!-- Speedrun (D-106): a campanha em uma tela, para quem tem pouco tempo. -->
+        <button mcAction="secondary" type="button" (click)="modes.speedrunOpen.set(true)">
+          <mc-icon name="play" /> {{ ui().speedrun.open }}
+        </button>
         <div class="links">
           @for (link of socialLinks; track link.kind) {
             <a mcAction="secondary" [href]="link.url" target="_blank" rel="noopener noreferrer">

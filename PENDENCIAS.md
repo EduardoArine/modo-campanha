@@ -1,7 +1,7 @@
 # Pendências — Modo Campanha
 
 Lista viva do que falta decidir, aprovar ou fazer. Atualize ao concluir um item (marque `[x]` ou apague a linha).
-Última atualização: 2026-12-23.
+Última atualização: 2026-12-25.
 
 ## Para retomar em outra máquina
 
@@ -13,7 +13,7 @@ npm start       # http://localhost:4200 (dev, sem pré-renderização)
 npm run build   # produção: pré-renderiza / e /en em dist/modo-campanha/browser
 ```
 
-Estado: `main` publicada com a D-102 e o filtro CRT (D-105). Em aberto, sem merge e sem deploy: `feat/system-horizon-mvp` (D-103) → `feat/system-horizon-minigames` (D-104) → `claude/gallant-franklin-ee6a0b` (dificuldade da CORRIDA NA SELVA), cada uma a partir da anterior.
+Estado: `main` publicada com a D-102 e o filtro CRT (D-105). Em revisão, sem merge e sem deploy: `feat/speedrun-commentary` (D-106, speedrun e comentários do desenvolvedor). Minijogos descartados (D-107): `feat/system-horizon-minigames` e `claude/gallant-franklin-ee6a0b` ficam como histórico. `feat/system-horizon-mvp` (D-103) segue sem decisão.
 
 ## 1. Publicar (deploy)
 
@@ -34,11 +34,17 @@ Estado: `main` publicada com a D-102 e o filtro CRT (D-105). Em aberto, sem merg
 - [x] **MC-007 — 4Change (D-100):** conteúdo, inglês e arte do cartucho aprovados.
   - [x] imagem do marco de 2016 no Diário;
   - site da Arppen: dispensado.
+- [ ] **Speedrun e comentários do desenvolvedor (D-106):** ver na branch `feat/speedrun-commentary` e aprovar para publicar.
+- [x] **Minijogos do SYSTEM HORIZON:** descartados (D-107).
+- [ ] **SYSTEM HORIZON interativo sem minijogos (D-103):** manter ou descartar também?
 - [ ] **Paco: 23 Horas para a Última Vela:** fica para depois (MC-008, quando você quiser).
 - [ ] **FASE 6 (segredos):** talvez entre no SYSTEM HORIZON interativo.
 - [ ] **Progress e XP de campanha:** proposta em `docs/26-progress-xp.md`, aguardando sua decisão.
 
 ## 4. Conteúdo (textos seus)
+
+- [ ] **Comentários do desenvolvedor (D-106):** revisar os seis textos de `src/app/data/commentary.data.ts` (pt e en); falam na sua voz.
+- [ ] **Prova real dos projetos:** telas, vídeos e links que você puder publicar, por cartucho (o Aedes Revenge rodando seria o mais forte). Nada confidencial da Comunidade ON.
 
 - [x] "10+ anos" só no Player Status (D-102).
 - [x] Marco 04 do capítulo 02 com resumo próprio (D-102).

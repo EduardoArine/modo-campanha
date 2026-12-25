@@ -20,7 +20,7 @@ Visão completa em [docs/01-product-vision.md](docs/01-product-vision.md).
 
 ## Status
 
-🚧 Em desenvolvimento. Direção visual aprovada (Concept 03 híbrido); design system aprovado; etapa atual: **FASE 4 — Career Content**. A Home publicável tem Hero, Player Status, Skill Loadout, Project Inventory e Final Checkpoint.
+Publicado em https://eduardoarine.github.io/modo-campanha/ (pt-BR e en). A Home tem Hero, Player Status, Arsenal de Habilidades, Inventário de Projetos (sete cartuchos MC-CART), Diário de Campanha e Contato. O que está em aberto fica em [PENDENCIAS.md](PENDENCIAS.md).
 
 ## Stack
 

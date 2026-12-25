@@ -1,0 +1,43 @@
+// Botão fixo dos comentários (D-106). Abaixo do header (z-index 10) e do filtro CRT.
+@use 'mc' as *;
+
+:host {
+  position: fixed;
+  right: space(3);
+  bottom: space(3);
+  z-index: 9;
+
+  @include mq(md) {
+    right: auto;
+    left: space(4);
+    bottom: space(4);
+  }
+}
+
+// Fundo opaco no host: o botão secondary é transparente e ficaria ilegível sobre o conteúdo.
+:host {
+  background: var(--mc-bg);
+}
+
+.state {
+  @include type(label);
+  color: var(--mc-text-muted);
+}
+
+button[aria-pressed='true'] .state {
+  color: var(--mc-accent);
+}
+
+.long {
+  display: none;
+}
+
+@include mq(md) {
+  .long {
+    display: inline;
+  }
+
+  .short {
+    display: none;
+  }
+}

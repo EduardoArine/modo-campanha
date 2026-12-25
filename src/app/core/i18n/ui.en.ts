@@ -194,6 +194,24 @@ export const UI_EN: UiDictionary = {
   finalCheckpoint: {
     save: 'SAVE COMPLETE',
   },
+  speedrun: {
+    open: 'Speedrun · 30 s',
+    code: 'SPEEDRUN',
+    title: 'The campaign in 30 seconds',
+    factProjects: 'published projects',
+    factSkills: 'skills',
+    specialties: 'SPECIALTIES',
+    contact: 'Get in touch',
+    full: 'See the full campaign',
+    close: 'Close',
+  },
+  commentary: {
+    toggle: 'Developer commentary',
+    toggleShort: 'Commentary',
+    on: 'ON',
+    off: 'OFF',
+    label: 'DEVELOPER COMMENTARY',
+  },
   footer: {
     siteName: 'Modo Campanha',
   },

@@ -1,0 +1,148 @@
+// Speedrun (D-106): uma tela, leitura rápida. Painel digital sóbrio (sem sombra nem glow); o
+// diálogo abre na camada de cima e repete o filtro CRT do site (D-105).
+@use 'mc' as *;
+
+dialog {
+  width: min(100% - #{space(4)}, 60rem);
+  max-width: none;
+  max-height: calc(100dvh - #{space(4)});
+  padding: 0;
+  border: var(--mc-border-width-default) solid var(--mc-border-accent);
+  background: var(--mc-bg);
+  color: var(--mc-text);
+  overflow: auto;
+
+  &::backdrop {
+    background: var(--mc-bg);
+    opacity: 0.82;
+  }
+
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--mc-crt-overlay);
+  }
+}
+
+.panel {
+  padding: space(5) space(5) 0;
+
+  @include mq(md) {
+    padding: space(6) space(7) 0;
+  }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(4);
+}
+
+.code {
+  margin: 0;
+  @include type(label);
+  color: var(--mc-accent);
+}
+
+.title {
+  margin: space(3) 0 0;
+  @include type(section-title);
+}
+
+.who {
+  margin: space(5) 0 0;
+  @include type(title-m);
+}
+
+.summary {
+  margin: space(2) 0 0;
+  @include type(body);
+  color: var(--mc-text-secondary);
+  text-wrap: pretty;
+}
+
+.facts,
+.projects,
+.groups {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2) space(5);
+  margin-top: space(4);
+  @include type(label);
+  color: var(--mc-accent);
+}
+
+.columns {
+  display: grid;
+  gap: space(5);
+  margin-top: space(6);
+  padding-top: space(5);
+  border-top: var(--mc-border-width-default) solid var(--mc-border-subtle);
+
+  @include mq(md) {
+    grid-template-columns: 2fr 1fr;
+    gap: space(7);
+  }
+}
+
+.heading {
+  margin: 0 0 space(3);
+  @include type(label);
+  color: var(--mc-text-muted);
+}
+
+.projects li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  column-gap: space(3);
+  padding-block: space(2);
+  border-bottom: var(--mc-border-width-default) solid var(--mc-border-subtle);
+}
+
+.serial {
+  @include type(label);
+  color: var(--mc-accent);
+}
+
+.name {
+  @include type(body);
+  font-weight: 600;
+}
+
+.type {
+  grid-column: 2;
+  @include type(caption);
+  color: var(--mc-text-muted);
+}
+
+.groups li {
+  padding-block: space(2);
+  @include type(body);
+}
+
+.full {
+  margin: space(5) 0 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(3);
+  position: sticky;
+  bottom: 0;
+  margin-top: space(4);
+  padding-block: space(4);
+  border-top: var(--mc-border-width-default) solid var(--mc-border-subtle);
+  background: var(--mc-bg);
+}
