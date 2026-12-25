@@ -19,9 +19,35 @@
   background: var(--mc-bg);
 }
 
+// Celular: botão compacto (marca + rótulo curto), para cobrir o mínimo da página.
+@media (max-width: 767.98px) {
+  button {
+    padding-inline: space(3);
+    font-size: 0.875rem;
+  }
+}
+
+// Marca do estado: quadrado vazado (desligado) → losango cheio (ligado).
+.mark {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: var(--mc-border-width-default) solid var(--mc-text-muted);
+}
+
+button[aria-pressed='true'] .mark {
+  border-color: var(--mc-accent);
+  background: var(--mc-accent);
+  rotate: 45deg;
+}
+
 .state {
+  display: none;
   @include type(label);
   color: var(--mc-text-muted);
+
+  @include mq(md) {
+    display: inline;
+  }
 }
 
 button[aria-pressed='true'] .state {
