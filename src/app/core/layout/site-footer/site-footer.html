@@ -3,5 +3,9 @@
     <p class="copyright">
       <small>© {{ year }} {{ profile.name }} · {{ ui().footer.siteName }}</small>
     </p>
+    <!-- Notas de atualização (D-108): o único link do rodapé. -->
+    <p class="notes">
+      <a [routerLink]="locale.patchNotesPath()">{{ ui().patchNotes.link }}</a>
+    </p>
   </div>
 </footer>

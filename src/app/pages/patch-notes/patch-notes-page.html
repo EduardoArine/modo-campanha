@@ -1,0 +1,40 @@
+<main id="main-content" tabindex="-1" class="mc-page-grid">
+  <div class="page">
+    <p class="code">{{ ui().crt.identification }}</p>
+    <h1 class="title">{{ ui().patchNotes.title }}</h1>
+    <p class="intro">{{ ui().patchNotes.intro }}</p>
+
+    <ol class="notes" reversed>
+      @for (note of notes(); track note.date) {
+        <li class="note">
+          <p class="date">
+            <time [attr.datetime]="note.date">{{ note.label }}</time>
+          </p>
+          <div class="body">
+            <h2 class="name">{{ locale.pick(note.title) }}</h2>
+            <ul class="changes">
+              @for (change of note.changes; track $index) {
+                <li>{{ locale.pick(change) }}</li>
+              }
+            </ul>
+            <p class="refs">
+              <span class="mc-visually-hidden">{{ ui().patchNotes.decisions }}:</span>
+              {{ note.decisions.join(' · ') }}
+            </p>
+          </div>
+        </li>
+      }
+    </ol>
+
+    <div class="actions">
+      <a mcAction="secondary" [routerLink]="locale.homePath()">
+        <mc-icon name="chevron-left" /> {{ ui().patchNotes.back }}
+      </a>
+      <a mcAction="text" [href]="decisionLog" target="_blank" rel="noopener noreferrer">
+        {{ ui().patchNotes.log }} <mc-icon name="external" />
+        <span class="mc-visually-hidden">{{ ui().a11y.newTab }}</span>
+      </a>
+    </div>
+  </div>
+</main>
+<app-site-footer />

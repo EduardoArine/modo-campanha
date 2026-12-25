@@ -1770,3 +1770,14 @@ Status possíveis: `Aceita` · `Proposta` · `Substituída` · `Rejeitada`
 - **O que fica:** as branches `feat/system-horizon-minigames` e `claude/gallant-franklin-ee6a0b` continuam no repositório como histórico, sem merge. O teaser da Hero (D-068) não muda.
 - **Em aberto:** o SYSTEM HORIZON interativo sem minijogos (D-103, `feat/system-horizon-mvp`) não foi decidido; segue sem merge.
 - **Status:** decidido.
+
+## D-108 — Notas de atualização
+
+- **Data:** 2026-12-25
+- **Pedido do Eduardo:** fazer a página de notas de atualização, uma das ideias da revisão geral.
+- **O que é:** página própria, `/patch-notes` e `/en/patch-notes`, com uma entrada por publicação do site, da mais nova para a mais antiga: data, título, o que mudou e as decisões que entraram. Fecha com "Voltar à campanha" e um link para este registro no GitHub. É a primeira página além da Home; a Home não muda.
+- **Conteúdo (`data/patch-notes.data.ts`):** seis publicações, de 2026-10-20 a 2026-12-25. Datas e decisões conferidas com as execuções do deploy e com este arquivo; nada inferido. **Os textos são proposta e precisam da revisão do Eduardo.** A cada publicação, uma entrada nova no topo.
+- **Rodapé:** ganhou um link de texto, "Notas de atualização", a única entrada da página (o rodapé estava congelado, D-052; mudança a pedido). O mesmo rodapé fecha a página de notas.
+- **Técnica:** as duas rotas são pré-renderizadas; título e descrição próprios no `LocaleService`; o pós-build do Pages grava canonical, hreflang e og:url da página, uma cópia `patch-notes.html` e as duas URLs no `sitemap.xml`. O caminho é o mesmo nos dois idiomas ("patch notes" como nome próprio da página no endereço; o título em português é "NOTAS DE ATUALIZAÇÃO").
+- **Validação:** 203 testes, Prettier, `build:gh-pages` (4 rotas pré-renderizadas) e pós-build; página aberta no navegador sob `/modo-campanha/` a 1440 px e 390 px: troca de idioma, volta à Home, link do rodapé e nav do header, sem erros no console.
+- **Status:** implementado na branch `feat/patch-notes`; aguardando a revisão do Eduardo, sem merge e sem deploy.

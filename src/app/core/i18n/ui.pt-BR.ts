@@ -229,6 +229,17 @@ export const UI_PT_BR = {
     off: 'DESLIGADO',
     label: 'COMENTÁRIO DO DESENVOLVEDOR',
   },
+  // Notas de atualização (D-108): rótulos da página; as entradas estão em data/patch-notes.data.ts.
+  patchNotes: {
+    metaTitle: 'Notas de atualização — Modo Campanha',
+    title: 'NOTAS DE ATUALIZAÇÃO',
+    intro:
+      'O que mudou no Modo Campanha a cada publicação, da mais nova para a mais antiga. Cada entrada aponta para as decisões registradas no repositório.',
+    decisions: 'Decisões',
+    back: 'Voltar à campanha',
+    log: 'Registro de decisões no GitHub',
+    link: 'Notas de atualização',
+  },
   // Footer da Home (05-C): nome do site no copyright, em caixa normal (a marca do header é caixa alta).
   footer: {
     siteName: 'Modo Campanha',

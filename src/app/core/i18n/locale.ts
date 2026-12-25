@@ -8,6 +8,9 @@ export const DEFAULT_LOCALE: Locale = 'pt-BR';
 /** Prefixo de rota de cada idioma. O padrão vive na raiz. */
 export const LOCALE_PATH: Record<Locale, string> = { 'pt-BR': '', en: 'en' };
 
+/** Caminho da página de notas de atualização (D-108), igual nos dois idiomas depois do prefixo. */
+export const PATCH_NOTES_PATH = 'patch-notes';
+
 /** Valor de conteúdo nos dois idiomas. O TypeScript exige ambos. */
 export type Localized<T = string> = Record<Locale, T>;
 
@@ -27,6 +30,11 @@ export function localeFromUrl(url: string): Locale {
   return (
     LOCALES.find((locale) => LOCALE_PATH[locale] && LOCALE_PATH[locale] === first) ?? DEFAULT_LOCALE
   );
+}
+
+/** A URL é a da página de notas de atualização (em qualquer idioma)? */
+export function isPatchNotesUrl(url: string): boolean {
+  return segmentsOf(splitUrl(url)[0]).at(-1) === PATCH_NOTES_PATH;
 }
 
 /** Mesma URL em outro idioma, preservando caminho, query e fragmento. */

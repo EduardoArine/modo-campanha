@@ -5,7 +5,16 @@ import { Meta, Title } from '@angular/platform-browser';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
 
-import { DEFAULT_LOCALE, Locale, localeFromUrl, Localized, localizedUrl, LOCALES } from './locale';
+import {
+  DEFAULT_LOCALE,
+  isPatchNotesUrl,
+  Locale,
+  localeFromUrl,
+  Localized,
+  localizedUrl,
+  LOCALES,
+  PATCH_NOTES_PATH,
+} from './locale';
 import { UI_EN } from './ui.en';
 import { UI_PT_BR, UiDictionary } from './ui.pt-BR';
 
@@ -45,12 +54,16 @@ export class LocaleService {
     effect(() => {
       const ui = this.ui();
       this.document.documentElement.lang = this.locale();
-      this.title.setTitle(ui.meta.title);
-      this.meta.updateTag({ name: 'description', content: ui.meta.description });
+      // A página de notas de atualização (D-108) tem título e descrição próprios.
+      const notes = isPatchNotesUrl(this.url());
+      const title = notes ? ui.patchNotes.metaTitle : ui.meta.title;
+      const description = notes ? ui.patchNotes.intro : ui.meta.description;
+      this.title.setTitle(title);
+      this.meta.updateTag({ name: 'description', content: description });
       // Open Graph por idioma, com a imagem de compartilhamento de cada idioma (D-085).
       const locale = this.locale();
-      this.meta.updateTag({ property: 'og:title', content: ui.meta.title });
-      this.meta.updateTag({ property: 'og:description', content: ui.meta.description });
+      this.meta.updateTag({ property: 'og:title', content: title });
+      this.meta.updateTag({ property: 'og:description', content: description });
       this.meta.updateTag({ property: 'og:locale', content: OG_LOCALE[locale] });
       const other = LOCALES.find((candidate) => candidate !== locale) ?? DEFAULT_LOCALE;
       this.meta.updateTag({ property: 'og:locale:alternate', content: OG_LOCALE[other] });
@@ -84,6 +97,11 @@ export class LocaleService {
   /** Caminho da Home no idioma ativo (`/` ou `/en`). */
   homePath(): string {
     return localizedUrl('/', this.locale());
+  }
+
+  /** Caminho das notas de atualização no idioma ativo (`/patch-notes` ou `/en/patch-notes`). */
+  patchNotesPath(): string {
+    return localizedUrl('/' + PATCH_NOTES_PATH, this.locale());
   }
 
   switchTo(target: Locale): Promise<boolean> {

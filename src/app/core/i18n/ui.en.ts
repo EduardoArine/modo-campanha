@@ -213,6 +213,16 @@ export const UI_EN: UiDictionary = {
     off: 'OFF',
     label: 'DEVELOPER COMMENTARY',
   },
+  patchNotes: {
+    metaTitle: 'Patch notes — Modo Campanha',
+    title: 'PATCH NOTES',
+    intro:
+      'What changed in Modo Campanha with each release, newest first. Each entry points to the decisions recorded in the repository.',
+    decisions: 'Decisions',
+    back: 'Back to the campaign',
+    log: 'Decision log on GitHub',
+    link: 'Patch notes',
+  },
   footer: {
     siteName: 'Modo Campanha',
   },
