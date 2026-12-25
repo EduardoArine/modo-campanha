@@ -1,0 +1,46 @@
+// Cartão do comentário do desenvolvedor (D-106): borda de acento tracejada, para ler como
+// anotação por cima do site e não como parte da seção.
+@use 'mc' as *;
+
+:host {
+  display: block;
+}
+
+aside {
+  padding-top: space(6);
+}
+
+.card {
+  max-width: 48rem;
+  padding: space(4) space(5);
+  border: var(--mc-border-width-default) dashed var(--mc-border-accent);
+  background: var(--mc-surface);
+}
+
+.label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(2);
+  margin: 0;
+  @include type(label);
+  color: var(--mc-accent);
+}
+
+.mark {
+  width: 0.6em;
+  height: 0.6em;
+  background: var(--mc-accent);
+  rotate: 45deg;
+}
+
+.refs {
+  color: var(--mc-text-muted);
+}
+
+.text {
+  margin: space(2) 0 0;
+  @include type(body);
+  color: var(--mc-text);
+  text-wrap: pretty;
+}

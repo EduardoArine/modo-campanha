@@ -207,6 +207,26 @@ export const UI_PT_BR = {
   finalCheckpoint: {
     save: 'PROGRESSO SALVO',
   },
+  // Speedrun (D-106): a campanha em uma tela. "SPEEDRUN" é termo de jogo usado como nome do modo.
+  speedrun: {
+    open: 'Speedrun · 30 s',
+    code: 'SPEEDRUN',
+    title: 'A campanha em 30 segundos',
+    factProjects: 'projetos publicados',
+    factSkills: 'habilidades',
+    specialties: 'ESPECIALIDADES',
+    contact: 'Fale comigo',
+    full: 'Ver a campanha completa',
+    close: 'Fechar',
+  },
+  // Comentários do desenvolvedor (D-106): rótulos; os textos estão em data/commentary.data.ts.
+  commentary: {
+    toggle: 'Comentários do desenvolvedor',
+    toggleShort: 'Comentários',
+    on: 'LIGADO',
+    off: 'DESLIGADO',
+    label: 'COMENTÁRIO DO DESENVOLVEDOR',
+  },
   // Footer da Home (05-C): nome do site no copyright, em caixa normal (a marca do header é caixa alta).
   footer: {
     siteName: 'Modo Campanha',

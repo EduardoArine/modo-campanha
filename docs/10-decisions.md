@@ -1749,3 +1749,24 @@ Status possíveis: `Aceita` · `Proposta` · `Substituída` · `Rejeitada`
 - **Validação:** 197 testes, Prettier, `build` e `build:gh-pages`; Hero, Inventário (troca de cartucho e dossiê) e dossiê em tela cheia no celular abertos no navegador, sem erros no console.
 - **Numeração:** D-103 e D-104 são do SYSTEM HORIZON jogável e dos minijogos, ainda em branches próprias.
 - **Status:** aprovado pelo Eduardo e publicado em 2026-12-23.
+
+## D-106 — Speedrun e comentários do desenvolvedor
+
+- **Data:** 2026-12-25
+- **Pedido do Eduardo:** depois da revisão geral do projeto, começar por duas ideias: um caminho para quem tem pouco tempo e um modo que mostra as decisões por trás do site. O foco passa a ser o conteúdo que importa.
+- **Speedrun (`features/speedrun/`):** botão "Speedrun · 30 s" na Hero, ao lado de "Explorar campanha". Abre um `<dialog>` modal com a campanha em uma tela: nome, função e resumo do `PlayerProfile`; o XP real do Player Status; os projetos publicados (os mesmos do Inventário, com serial, nome e tipo); as quatro especialidades; e as ações Fale comigo (e-mail, a única primary), Currículo e LinkedIn, presas ao pé da tela. As contagens ("7 projetos publicados", "18 habilidades") são calculadas dos dados, nunca digitadas. O endereço com `#speedrun` já abre a tela (dá para compartilhar). Esc, "Fechar" e "Ver a campanha completa" fecham.
+- **Comentários do desenvolvedor (`features/dev-commentary/`):** botão fixo no canto da página, desligado por padrão, com `aria-pressed` e o estado em texto. Ligado, cada seção ganha um cartão logo acima dela, com um comentário curto e as decisões em que ele se apoia (ex.: D-017 · D-082). Textos em `data/commentary.data.ts`, pt-BR e en, na voz do Eduardo.
+- **Conteúdo:** nenhum fato novo. O speedrun só reapresenta dados já publicados; os comentários só resumem decisões deste arquivo. **Os seis textos dos comentários são proposta e precisam da aprovação do Eduardo**, porque falam na voz dele.
+- **Seções congeladas:** a Hero ganhou um botão, a pedido do Eduardo; nada mais mudou nela. Os comentários ficam fora das seções (entre elas), então Player Status, Inventário, Diário e Contato não mudam. Os dois modos repetem o filtro CRT (D-105) onde abrem por cima da página.
+- **Estado:** só da visita (`ModesService`, sinais em memória); nada guardado no navegador, sem analytics.
+- **Vocabulário:** "Speedrun" é termo de jogo usado como nome do modo, como XP e ONLINE (D-084).
+- **Validação:** 199 testes, Prettier e `build`; os dois modos abertos no navegador a 1440 px e 390 px, em `/` e `/en#speedrun`, sem estouro horizontal nem erros no console.
+- **Status:** implementado na branch `feat/speedrun-commentary`; **aguardando a revisão do Eduardo**, sem merge e sem deploy.
+
+## D-107 — Minijogos do SYSTEM HORIZON descartados
+
+- **Data:** 2026-12-25
+- **Decisão do Eduardo:** descartar os minijogos (D-104). O esforço vai para o conteúdo: prova real dos projetos (telas e vídeos, que ele vai levantar) e os modos da D-106.
+- **O que fica:** as branches `feat/system-horizon-minigames` e `claude/gallant-franklin-ee6a0b` continuam no repositório como histórico, sem merge. O teaser da Hero (D-068) não muda.
+- **Em aberto:** o SYSTEM HORIZON interativo sem minijogos (D-103, `feat/system-horizon-mvp`) não foi decidido; segue sem merge.
+- **Status:** decidido.

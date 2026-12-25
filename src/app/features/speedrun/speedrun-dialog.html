@@ -1,0 +1,72 @@
+<dialog #dialog aria-labelledby="speedrun-title" (close)="close()">
+  <div class="panel">
+    <header class="top">
+      <p class="code">{{ ui().speedrun.code }}</p>
+      <button mcAction="text" type="button" (click)="close()">{{ ui().speedrun.close }}</button>
+    </header>
+
+    <h2 id="speedrun-title" class="title">{{ ui().speedrun.title }}</h2>
+    <p class="who">
+      <strong>{{ profile.name }}</strong> · {{ locale.pick(profile.role) }}
+    </p>
+    <p class="summary">{{ locale.pick(profile.summary) }}</p>
+
+    <ul class="facts">
+      <li>{{ locale.pick(profile.status.xp.value) }}</li>
+      <li>{{ projects.length }} {{ ui().speedrun.factProjects }}</li>
+      <li>{{ skillCount }} {{ ui().speedrun.factSkills }}</li>
+    </ul>
+
+    <div class="columns">
+      <section aria-labelledby="speedrun-projects">
+        <h3 id="speedrun-projects" class="heading">{{ ui().sections.projectInventory }}</h3>
+        <ul class="projects">
+          @for (project of projects; track project.id) {
+            <li>
+              <span class="serial">{{ project.serial }}</span>
+              <span class="name">{{ locale.pick(project.title) }}</span>
+              <span class="type">{{ locale.pick(project.type) }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section aria-labelledby="speedrun-skills">
+        <h3 id="speedrun-skills" class="heading">{{ ui().speedrun.specialties }}</h3>
+        <ul class="groups">
+          @for (group of groups; track group.id) {
+            <li>{{ locale.pick(group.title) }}</li>
+          }
+        </ul>
+      </section>
+    </div>
+
+    <p class="full">
+      <button mcAction="text" type="button" (click)="close()">{{ ui().speedrun.full }}</button>
+    </p>
+
+    <div class="actions">
+      @if (email; as mail) {
+        <a mcAction [href]="mail.url"><mc-icon name="mail" /> {{ ui().speedrun.contact }}</a>
+      }
+      @if (resume; as cv) {
+        <a
+          mcAction="secondary"
+          [href]="cv.localizedUrl ? locale.pick(cv.localizedUrl) : cv.url"
+          type="application/pdf"
+          target="_blank"
+          rel="noopener"
+        >
+          <mc-icon name="document" /> {{ ui().cta.resume }}
+          <span class="mc-visually-hidden">{{ ui().a11y.pdf }}</span>
+        </a>
+      }
+      @if (linkedin; as link) {
+        <a mcAction="secondary" [href]="link.url" target="_blank" rel="noopener noreferrer">
+          {{ link.label }} <mc-icon name="external" />
+          <span class="mc-visually-hidden">{{ ui().a11y.newTab }}</span>
+        </a>
+      }
+    </div>
+  </div>
+</dialog>

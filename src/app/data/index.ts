@@ -1,3 +1,4 @@
+export * from './commentary.data';
 export * from './campaign-log.data';
 export * from './projects.data';
 export * from './skills.data';
