@@ -14,6 +14,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { LocaleService } from '../../core/i18n';
 import { McCart, McConsole, McCrtFront, McHandheld } from '../../shared/signature';
@@ -31,6 +32,8 @@ import {
   inventoryView,
   nextInventoryState,
 } from './inventory.machine';
+import { CAMPAIGN_LOG_CHAPTERS } from '../../data';
+import { entryAnchor } from '../campaign-log/diary-view';
 import { InventoryRequest } from './inventory-request';
 import { INVENTORY_PROJECTS, INVENTORY_START } from './inventory.projects';
 import { ProjectCase } from './project-case';
@@ -76,6 +79,7 @@ const STATION_BACKGROUND = {
     McCrtFront,
     McHandheld,
     ProjectCase,
+    RouterLink,
     ScreenZoom,
   ],
   templateUrl: './project-inventory-section.html',
@@ -124,6 +128,12 @@ export class ProjectInventorySection {
     return s.kind === 'ready' ? (s.section ?? 0) : 0;
   });
   /** Sem render em escala do console, o cartucho não entra no MC-01 (fallback). */
+  /** Âncora do marco do Diário que conta a história do projeto inserido (D-111), se houver. */
+  protected readonly diaryAnchor = computed(() => {
+    const id = this.project()?.id;
+    const entry = CAMPAIGN_LOG_CHAPTERS.flatMap((c) => c.entries).find((e) => e.project === id);
+    return id && entry ? entryAnchor(entry.id) : null;
+  });
   protected readonly cartridge = computed(() => this.project()?.cartridge.renders?.console ?? null);
   /** Estado do slot, do mesmo estado (o nome do cartucho fica na linha de cima da barra). */
   protected readonly slotText = computed(() => this.ui().inventory.slot[this.view().slot]);

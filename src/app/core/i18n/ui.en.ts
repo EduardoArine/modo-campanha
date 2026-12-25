@@ -105,6 +105,7 @@ export const UI_EN: UiDictionary = {
       kind: 'PROJECT',
       explore: 'Explore project',
     },
+    toDiary: "Read this project's story in the Campaign Log",
     dossier: {
       back: 'Back to cover',
       library: 'Library',

@@ -113,6 +113,7 @@ export const UI_PT_BR = {
       kind: 'PROJETO',
       explore: 'Explorar projeto',
     },
+    toDiary: 'Ler a história deste projeto no Diário de Campanha',
     dossier: {
       back: 'Voltar à capa',
       library: 'Biblioteca',

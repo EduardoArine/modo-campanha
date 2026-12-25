@@ -112,6 +112,8 @@ describe('ProjectInventorySection', () => {
     reducedMotion(true);
     const el = await renderAt('/', undefined, 'page');
     expect(text(el, '#crt-cover-title')).toContain('SYSTEM HORIZON');
+    // O MC-001 não tem marco no Diário: sem link.
+    expect(el.querySelector('.to-diary')).toBeNull();
 
     TestBed.inject(InventoryRequest).load('mc-003');
     fixture.detectChanges();
@@ -120,6 +122,9 @@ describe('ProjectInventorySection', () => {
 
     expect(text(el, '.slot-status')).toBe('INSERIDO');
     expect(text(el, '#crt-cover-title')).toContain('ScoutEvo');
+    // Caminho de volta: o cartucho inserido aponta para a história dele no Diário.
+    expect(text(el, '.to-diary a')).toBe('Ler a história deste projeto no Diário de Campanha');
+    expect(el.querySelector('.to-diary a')?.getAttribute('href')).toBe('/#m-scoutevo');
     // Um projeto que o Inventário não mostra é ignorado.
     TestBed.inject(InventoryRequest).load('nope');
     fixture.detectChanges();

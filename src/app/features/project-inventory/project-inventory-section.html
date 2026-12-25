@@ -284,5 +284,13 @@
         }
       </div>
     </div>
+    @if (diaryAnchor(); as anchor) {
+      <!-- Caminho de volta da ponte do Diário (D-111): a história pessoal deste projeto. -->
+      <p class="to-diary">
+        <a mcAction="text" [routerLink]="locale.homePath()" [fragment]="anchor">
+          {{ ui().inventory.toDiary }} <mc-icon name="chevron-right" />
+        </a>
+      </p>
+    }
   }
 </section>
