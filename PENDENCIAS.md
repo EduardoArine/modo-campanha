@@ -13,10 +13,11 @@ npm start       # http://localhost:4200 (dev, sem pré-renderização)
 npm run build   # produção: pré-renderiza / e /en em dist/modo-campanha/browser
 ```
 
-Estado: `main` publicada com a D-102 e o filtro CRT (D-105). Em revisão, sem merge e sem deploy: `feat/speedrun-commentary` (D-106, speedrun e comentários do desenvolvedor). Minijogos descartados (D-107): `feat/system-horizon-minigames` e `claude/gallant-franklin-ee6a0b` ficam como histórico. `feat/system-horizon-mvp` (D-103) segue sem decisão.
+Estado: `main` publicada com a D-102 e o filtro CRT (D-105). Publicados em 2026-12-25: speedrun e comentários do desenvolvedor (D-106). Minijogos descartados (D-107): `feat/system-horizon-minigames` e `claude/gallant-franklin-ee6a0b` ficam como histórico. `feat/system-horizon-mvp` (D-103) segue sem decisão.
 
 ## 1. Publicar (deploy)
 
+- [x] Publicado em 2026-12-25 (PR #12): speedrun e comentários do desenvolvedor (D-106). Falta você conferir no ar.
 - [x] Publicado em 2026-12-23: filtro CRT leve no site inteiro (D-105). Falta você conferir no ar, no computador e no celular.
 - [x] Publicado em 2026-11-10 (PR #9, commit `f727714`): passe de conteúdo da D-102 (aprovações, e-mail no Contato, pausa de 44 px na Hero, "10+ anos" só no Player Status, marco 04 com resumo próprio, traduções do Diário). Deploy concluído no GitHub Actions; falta você abrir o site no ar uma vez (não foi possível conferir daqui). O SYSTEM HORIZON jogável e os minijogos ficaram de fora.
 - [x] Publicado em 2026-10-24 (PR #8, commit `3c6d7c9`): currículo em PDF (D-099), MC-007 — 4Change e o marco de 2016 no Diário (D-100), Inventário abrindo com o MC-001 encaixado (D-101). Conferido no ar: "07 CARTUCHOS" em `/` e `/en`, PDFs no idioma certo, sem erros nem rolagem lateral.
@@ -34,7 +35,7 @@ Estado: `main` publicada com a D-102 e o filtro CRT (D-105). Em revisão, sem me
 - [x] **MC-007 — 4Change (D-100):** conteúdo, inglês e arte do cartucho aprovados.
   - [x] imagem do marco de 2016 no Diário;
   - site da Arppen: dispensado.
-- [ ] **Speedrun e comentários do desenvolvedor (D-106):** ver na branch `feat/speedrun-commentary` e aprovar para publicar.
+- [ ] **Speedrun e comentários do desenvolvedor (D-106):** publicados; falta o seu "aprovado" depois de ver na página.
 - [x] **Minijogos do SYSTEM HORIZON:** descartados (D-107).
 - [ ] **SYSTEM HORIZON interativo sem minijogos (D-103):** manter ou descartar também?
 - [ ] **Paco: 23 Horas para a Última Vela:** fica para depois (MC-008, quando você quiser).
