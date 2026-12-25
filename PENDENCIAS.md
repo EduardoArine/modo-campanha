@@ -13,7 +13,7 @@ npm start       # http://localhost:4200 (dev, sem pré-renderização)
 npm run build   # produção: pré-renderiza / e /en em dist/modo-campanha/browser
 ```
 
-Estado: `main` publicada com a D-102 e o filtro CRT (D-105). Publicados em 2026-12-25: speedrun e comentários do desenvolvedor (D-106). Minijogos descartados (D-107): `feat/system-horizon-minigames` e `claude/gallant-franklin-ee6a0b` ficam como histórico. `feat/system-horizon-mvp` (D-103) segue sem decisão.
+Estado: `main` publicada com a D-102 e o filtro CRT (D-105). Publicados em 2026-12-25: speedrun e comentários do desenvolvedor (D-106). Minijogos descartados (D-107): `feat/system-horizon-minigames` e `claude/gallant-franklin-ee6a0b` ficam como histórico. SYSTEM HORIZON interativo descartado (D-110): `feat/system-horizon-mvp` também fica como histórico.
 
 ## 1. Publicar (deploy)
 
@@ -41,9 +41,9 @@ Estado: `main` publicada com a D-102 e o filtro CRT (D-105). Publicados em 2026-
   - site da Arppen: dispensado.
 - [ ] **Speedrun e comentários do desenvolvedor (D-106):** publicados; falta o seu "aprovado" depois de ver na página.
 - [x] **Minijogos do SYSTEM HORIZON:** descartados (D-107).
-- [ ] **SYSTEM HORIZON interativo sem minijogos (D-103):** manter ou descartar também?
+- [x] **SYSTEM HORIZON interativo (D-103):** descartado (D-110); a branch fica como histórico.
 - [ ] **Paco: 23 Horas para a Última Vela:** fica para depois (MC-008, quando você quiser).
-- [ ] **FASE 6 (segredos):** talvez entre no SYSTEM HORIZON interativo.
+- [ ] **FASE 6 (segredos):** sem decisão (não depende mais do SYSTEM HORIZON interativo, descartado em D-110).
 - [ ] **Progress e XP de campanha:** proposta em `docs/26-progress-xp.md`, aguardando sua decisão.
 
 ## 4. Conteúdo (textos seus)
@@ -63,7 +63,7 @@ Estado: `main` publicada com a D-102 e o filtro CRT (D-105). Publicados em 2026-
 ## 5. SYSTEM HORIZON
 
 - [ ] Personagem definitivo (hoje provisório, `docs/22` §13).
-- [ ] MVP interativo: proposta aguardando aprovação (D-069, `docs/23`).
+- [x] MVP interativo: descartado (D-110).
 
 ## 6. Depois da publicação
 

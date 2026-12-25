@@ -1,6 +1,6 @@
 # 23 — SYSTEM HORIZON: MVP interativo (proposta)
 
-> Status: **PROPOSTA, aguardando aprovação do Eduardo** (D-069). Só arquitetura e experiência: nada implementado, nenhuma arte nova, nenhum fato novo. O teaser do CRT (D-068, `docs/22`) continua congelado.
+> Status: **DESCARTADO pelo Eduardo em 2026-12-25 (D-110); documento histórico.** Antes: proposta aguardando aprovação (D-069). Só arquitetura e experiência: nada implementado, nenhuma arte nova, nenhum fato novo. O teaser do CRT (D-068, `docs/22`) continua congelado.
 
 ## 1. Visão do produto
 
