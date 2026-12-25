@@ -1761,7 +1761,7 @@ Status possíveis: `Aceita` · `Proposta` · `Substituída` · `Rejeitada`
 - **Estado:** só da visita (`ModesService`, sinais em memória); nada guardado no navegador, sem analytics.
 - **Vocabulário:** "Speedrun" é termo de jogo usado como nome do modo, como XP e ONLINE (D-084).
 - **Validação:** 199 testes, Prettier e `build`; os dois modos abertos no navegador a 1440 px e 390 px, em `/` e `/en#speedrun`, sem estouro horizontal nem erros no console.
-- **Status:** implementado na branch `feat/speedrun-commentary`; **aguardando a revisão do Eduardo**, sem merge e sem deploy.
+- **Status:** publicado em 2026-12-25 (PR #12), a pedido do Eduardo, que revisa direto na página; os seis textos dos comentários seguem como proposta até a aprovação dele.
 
 ## D-107 — Minijogos do SYSTEM HORIZON descartados
 
