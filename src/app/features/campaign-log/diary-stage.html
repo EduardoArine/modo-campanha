@@ -1,0 +1,85 @@
+@let c = chapter();
+<header class="head">
+  <p class="eyebrow">
+    {{ ui().campaignLog.chapter }} {{ c.number }}
+    @if (c.period; as period) {
+      ·
+      <time [attr.datetime]="period.start">{{ period.start }}</time>
+      @if (period.end; as end) {
+        —
+        @if (end === 'present') {
+          {{ ui().campaignLog.present }}
+        } @else {
+          <time [attr.datetime]="end">{{ end }}</time>
+        }
+      }
+    }
+  </p>
+  <h3 class="name">
+    @if (c.name; as name) {
+      {{ locale.pick(name) }}
+    } @else {
+      {{ ui().campaignLog.chapter }} {{ c.number }}
+    }
+  </h3>
+  @if (c.signature; as signature) {
+    <p class="signature">{{ locale.pick(signature) }}</p>
+  }
+  @if (c.context; as context) {
+    <p class="context">{{ locale.pick(context) }}</p>
+  }
+  @if (now(); as n) {
+    <p class="now" aria-hidden="true">
+      <span class="step">
+        {{ ui().campaignLog.checkpoint }} {{ pad(index() + 1) }} {{ ui().campaignLog.diary.of }}
+        {{ pad(entries().length) }}
+      </span>
+      <span class="now-title">· {{ locale.pick(n.title) }}</span>
+    </p>
+  }
+</header>
+<!-- Três camadas no mesmo sistema de coordenadas (% da moldura 16:9): cenário, rota e marcos. -->
+<div class="map" aria-hidden="true">
+  @if (c.map; as art) {
+    <img
+      class="art"
+      [src]="art.src"
+      [attr.srcset]="art.srcset ?? null"
+      sizes="(min-width: 1200px) 640px, 55vw"
+      [width]="art.width"
+      [height]="art.height"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+  }
+  <svg class="route" [attr.viewBox]="viewBox">
+    <path class="shadow" [attr.d]="d()" />
+    <path class="line" [attr.d]="d()" />
+    <path
+      class="travelled"
+      pathLength="1"
+      [attr.d]="d()"
+      [style.stroke-dashoffset]="1 - travelled()"
+    />
+  </svg>
+  @for (entry of entries(); track entry.id; let i = $index) {
+    <span
+      class="pin"
+      [class.is-done]="i < index()"
+      [class.is-active]="i === index()"
+      [style.left.%]="entry.map.x"
+      [style.top.%]="entry.map.y"
+      ><span class="pin-num">{{ pad(i + 1) }}</span></span
+    >
+  }
+  @if (c.openNode; as open) {
+    <span
+      class="pin pin--open"
+      [class.is-active]="index() === entries().length"
+      [style.left.%]="open.x"
+      [style.top.%]="open.y"
+      ><span class="pin-num">?</span></span
+    >
+  }
+</div>

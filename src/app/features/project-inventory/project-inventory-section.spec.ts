@@ -6,6 +6,7 @@ import { routes } from '../../app.routes';
 import { PROJECTS } from '../../data';
 import { Project } from '../../models';
 import { dossierSections } from './crt-dossier';
+import { InventoryRequest } from './inventory-request';
 import { INVENTORY_PROJECTS, INVENTORY_START } from './inventory.projects';
 import { ProjectInventorySection } from './project-inventory-section';
 
@@ -105,6 +106,24 @@ describe('ProjectInventorySection', () => {
     expect(el.querySelector('#project-viewer')?.getAttribute('role')).toBe('region');
     // Nada do case fora do vidro (H3): só no fallback.
     expect(el.querySelector('app-project-case, app-crt-cover, app-crt-dossier')).toBeNull();
+  });
+
+  it('loads the cartridge another section asks for (the Diário bridge, D-111)', async () => {
+    reducedMotion(true);
+    const el = await renderAt('/', undefined, 'page');
+    expect(text(el, '#crt-cover-title')).toContain('SYSTEM HORIZON');
+
+    TestBed.inject(InventoryRequest).load('mc-003');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(text(el, '.slot-status')).toBe('INSERIDO');
+    expect(text(el, '#crt-cover-title')).toContain('ScoutEvo');
+    // Um projeto que o Inventário não mostra é ignorado.
+    TestBed.inject(InventoryRequest).load('nope');
+    fixture.detectChanges();
+    expect(text(el, '#crt-cover-title')).toContain('ScoutEvo');
   });
 
   it('never cancels keys inside the section (Tab, Enter, Space, Escape work)', async () => {

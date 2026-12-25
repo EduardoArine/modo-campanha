@@ -87,6 +87,8 @@ export interface CampaignLogChapterEntry {
   links?: readonly CampaignLogLink[];
   /** Onde o marco fica no mapa do capítulo (D-091). */
   map: CampaignLogMapPosition;
+  /** Id do projeto do Inventário que este marco conta (D-111): liga a história ao cartucho. */
+  project?: string;
   /** Imagem editorial do marco (3:2), no painel do Diário. Ausente = placeholder. */
   image?: CampaignLogImage & { alt: Localized };
 }
@@ -112,6 +114,11 @@ export interface CampaignLogChapter {
   closing?: Localized;
   /** Capítulo ainda em andamento: o fechamento vira CURRENT QUEST — EM ANDAMENTO. */
   ongoing?: boolean;
+  /**
+   * Ponto em aberto depois do último marco (D-111): onde a rota continua, tracejada, até um "?".
+   * Só em capítulo em andamento; não é um marco e não traz data nem conteúdo.
+   */
+  openNode?: CampaignLogMapPosition;
   /**
    * Cenário do mapa do capítulo (16:9, decorativo: a navegação é descrita em HTML). Também é a
    * prévia dos cards de capítulo (recorte por CSS). Ausente = placeholder (D-091).

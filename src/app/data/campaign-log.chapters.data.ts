@@ -272,6 +272,7 @@ export const FATEC_CHAPTER: CampaignLogChapter = {
     },
     {
       id: 'fatec-aedes-revenge',
+      project: 'mc-002',
       map: { x: 27, y: 56, label: 'above' },
       image: {
         ...diaryArt('stories', 'ch01-02-aedes-revenge', STORY_WIDTHS, 1024),
@@ -337,6 +338,7 @@ export const FATEC_CHAPTER: CampaignLogChapter = {
       // D-100: o começo no 4Change (MC-007). Texto a partir do relato do Eduardo (2026-10-24);
       // inglês aprovado. Imagem do marco: arte do Eduardo (ch01-03b-4change).
       id: 'fatec-ativvus-4change',
+      project: 'mc-007',
       map: { x: 57, y: 64, label: 'above' },
       image: {
         ...diaryArt('stories', 'ch01-03b-4change', STORY_WIDTHS, 1024),
@@ -473,6 +475,7 @@ export const CHAPTER_02: CampaignLogChapter = {
   entries: [
     {
       id: 'scoutevo',
+      project: 'mc-003',
       map: { x: 13, y: 58, label: 'below' },
       image: {
         ...diaryArt('stories', 'ch02-01-scoutevo', STORY_WIDTHS, 1024),
@@ -531,6 +534,7 @@ export const CHAPTER_02: CampaignLogChapter = {
     {
       // Textos pt/en fornecidos pelo Eduardo (2026-10-17), sem alteração; ênfases viram texto simples.
       id: 'eos',
+      project: 'mc-004',
       map: { x: 36, y: 62, label: 'above' },
       image: {
         ...diaryArt('stories', 'ch02-02-eos', STORY_WIDTHS, 1024),
@@ -639,6 +643,7 @@ export const CHAPTER_02: CampaignLogChapter = {
       // 2020/2021, segundo o próprio relato (estimativa, não data documental), e evolução posterior,
       // sem ano final. A InfraFM cita o desenvolvimento em 2022.
       id: 'axia',
+      project: 'mc-005',
       map: { x: 62, y: 55, label: 'below' },
       image: {
         ...diaryArt('stories', 'ch02-03-axia', STORY_WIDTHS, 1024),
@@ -702,6 +707,7 @@ export const CHAPTER_02: CampaignLogChapter = {
       // Descrição pública escrita por ele; nada interno da Comunidade ON. O resumo do card é próprio
       // (D-073), não a primeira frase da história. "Digital Games" no en (D-074).
       id: 'comunidade-on',
+      project: 'mc-006',
       map: { x: 86, y: 60, label: 'above' },
       image: {
         ...diaryArt('stories', 'ch02-04-comunidade-on', STORY_WIDTHS, 1024),
@@ -749,4 +755,5 @@ export const CHAPTER_02: CampaignLogChapter = {
   ],
   // CURRENT QUEST — EM ANDAMENTO. Sem texto de fechamento: o lema fica só no Hero (D-098).
   ongoing: true,
+  openNode: { x: 95, y: 44 },
 };

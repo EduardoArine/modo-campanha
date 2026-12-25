@@ -15,9 +15,17 @@ export interface PatchNote {
 export const PATCH_NOTES: readonly PatchNote[] = [
   {
     date: '2026-12-25',
-    decisions: ['D-106', 'D-108', 'D-109'],
-    title: { 'pt-BR': 'Speedrun, comentários e notas', en: 'Speedrun, commentary, and notes' },
+    decisions: ['D-106', 'D-108', 'D-109', 'D-111'],
+    title: {
+      'pt-BR': 'Diário em rolagem, speedrun e comentários',
+      en: 'Scrolling journal, speedrun, and commentary',
+    },
     changes: [
+      {
+        'pt-BR':
+          'Diário de Campanha em rolagem: todas as histórias na página, com o mapa de cada capítulo acompanhando a leitura, uma linha do tempo e um atalho de cada projeto para o seu cartucho.',
+        en: 'Scrolling Campaign Log: every story on the page, with each chapter map following the reading, a timeline, and a shortcut from each project to its cartridge.',
+      },
       {
         'pt-BR': 'Speedrun: a campanha inteira em uma tela, para quem tem 30 segundos.',
         en: 'Speedrun: the whole campaign on one screen, for those with 30 seconds.',

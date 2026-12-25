@@ -1,133 +1,96 @@
-import { DOCUMENT, ViewportScroller } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
+  DOCUMENT,
+  ElementRef,
   inject,
-  Injector,
   signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { LocaleService } from '../../core/i18n';
-import { CAMPAIGN_LOG_CHAPTERS, CAMPAIGN_LOG_INTRO } from '../../data';
-import { McSectionHeader } from '../../shared/ui';
-import { DiaryChapters } from './diary-chapters';
-import { DiaryMap } from './diary-map';
-import { DiaryMilestone } from './diary-milestone';
-import { DiaryMilestones } from './diary-milestones';
+import { CAMPAIGN_LOG_CHAPTERS, CAMPAIGN_LOG_INTRO, SOCIAL_LINKS } from '../../data';
+import { McAction, McIcon, McSectionHeader } from '../../shared/ui';
+import { InventoryRequest } from '../project-inventory/inventory-request';
+import { DiaryRuler } from './diary-ruler';
+import { DiaryStage } from './diary-stage';
+import { DiaryStory } from './diary-story';
+import { DiaryChapterView, diaryView, entryAnchor, OPEN_ENTRY } from './diary-view';
 
 /**
- * Diário de Campanha (D-091; capítulos D-070–D-074). Híbrido A + C: World Map Editorial do capítulo
- * ativo (cenário + rota + marcos) com painel de leitura ao lado e seletor de capítulos acima. Uma única fonte de verdade: capítulo e marco escolhidos;
- * mapa, painel e seletor só refletem esse estado. Sem métricas, XP, medalhas ou cadeados.
+ * Diário de Campanha em rolagem (D-111; capítulos D-070–D-074). Todas as histórias na página, na
+ * ordem; o palco de cada capítulo (mapa + rota) fica preso enquanto elas passam e a rota se pinta
+ * até o marco em leitura. Uma única fonte de verdade: o marco que cruza o meio da tela. Sem
+ * métricas, XP, medalhas ou cadeados.
  */
 @Component({
   selector: 'app-campaign-log-section',
-  imports: [McSectionHeader, DiaryChapters, DiaryMap, DiaryMilestones, DiaryMilestone],
+  imports: [McAction, McIcon, McSectionHeader, RouterLink, DiaryRuler, DiaryStage, DiaryStory],
   templateUrl: './campaign-log-section.html',
   styleUrl: './campaign-log-section.scss',
-  // Última interação: ponteiro (toque/mouse) ou teclado. Decide se escolher um marco rola até o painel.
-  // Os handlers devolvem void: uma expressão que vale false faria o Angular cancelar o evento
-  // (preventDefault), e nenhuma tecla funcionaria na seção.
-  host: { '(pointerdown)': 'markPointer(true)', '(keydown)': 'markPointer(false)' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CampaignLogSection {
   protected readonly locale = inject(LocaleService);
   protected readonly ui = this.locale.ui;
-  private readonly injector = inject(Injector);
-  private readonly scroller = inject(ViewportScroller);
+  private readonly inventory = inject(InventoryRequest);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly window = inject(DOCUMENT).defaultView;
 
-  /** A última interação na seção foi por ponteiro (toque ou mouse). */
-  protected pointer = false;
-
-  protected markPointer(pointer: boolean): void {
-    this.pointer = pointer;
-  }
-
-  protected readonly chapters = CAMPAIGN_LOG_CHAPTERS;
   protected readonly intro = CAMPAIGN_LOG_INTRO;
+  protected readonly chapters = diaryView(CAMPAIGN_LOG_CHAPTERS);
+  protected readonly mail = SOCIAL_LINKS.find((l) => l.kind === 'email')?.url ?? null;
+  protected readonly open = OPEN_ENTRY;
+  protected readonly anchor = entryAnchor;
+  private readonly total = this.chapters.reduce((n, c) => n + c.entries.length, 0);
 
-  private readonly chapterId = signal(this.chapters[0]?.id ?? '');
-  private readonly milestoneId = signal(this.chapters[0]?.entries[0]?.id ?? null);
+  /** Marco em leitura: o que cruza o meio da tela (`open` = o ponto em aberto do fim). */
+  protected readonly active = signal<string>(this.chapters[0]?.entries[0]?.entry.id ?? '');
+  /** Posição do marco em leitura na campanha inteira. */
+  protected readonly order = computed(() => {
+    const id = this.active();
+    if (id === OPEN_ENTRY) return this.total;
+    for (const c of this.chapters) {
+      const hit = c.entries.find((e) => e.entry.id === id);
+      if (hit) return hit.order;
+    }
+    return 0;
+  });
+  /** O observador de rolagem está ligado: só então as histórias fora do meio ficam discretas. */
+  protected readonly live = signal(false);
 
-  protected readonly chapter = computed(
-    () => this.chapters.find((c) => c.id === this.chapterId()) ?? this.chapters[0],
-  );
-  /** Posição do marco escolhido no capítulo (o primeiro, se o id não pertencer a ele). */
-  protected readonly index = computed(() =>
-    Math.max(
-      0,
-      this.chapter().entries.findIndex((e) => e.id === this.milestoneId()),
-    ),
-  );
-  protected readonly selectedId = computed(() => this.chapter().entries[this.index()]?.id ?? null);
-  protected readonly next = computed(
-    () => this.chapters[this.chapters.indexOf(this.chapter()) + 1] ?? null,
-  );
-
-  /**
-   * Abre um capítulo no primeiro marco. Do seletor (acima do mapa), nada se move; do "Próximo
-   * capítulo" (no fim do painel), leva a vista e o foco ao título do capítulo aberto.
-   */
-  protected selectChapter(id: string, reveal = false): void {
-    const chapter = this.chapters.find((c) => c.id === id);
-    if (!chapter) return;
-    // O capítulo já aberto, pelo seletor: nada muda (marco e história ficam como estão).
-    if (id === this.chapterId() && !reveal) return;
-    this.chapterId.set(id);
-    this.milestoneId.set(chapter.entries[0]?.id ?? null);
-    if (!reveal) return;
-    afterNextRender(
-      () => {
-        // Mesmo deslocamento do header que as âncoras do site (app.config.ts).
-        this.scroller.scrollToAnchor('diary-chapter', {
-          behavior: this.reducedMotion() ? 'auto' : 'smooth',
-        });
-        this.window?.document.getElementById('diary-chapter-title')?.focus({ preventScroll: true });
-      },
-      { injector: this.injector },
-    );
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      if (!this.window || !('IntersectionObserver' in this.window)) return;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const hit = entries.find((e) => e.isIntersecting);
+          const id = (hit?.target as HTMLElement | undefined)?.dataset['entry'];
+          if (id) this.active.set(id);
+        },
+        // Uma faixa estreita no meio da tela: sempre um único marco em leitura.
+        { rootMargin: '-45% 0px -45% 0px' },
+      );
+      this.host.nativeElement
+        .querySelectorAll('[data-entry]')
+        .forEach((element) => observer.observe(element));
+      this.live.set(true);
+      destroyRef.onDestroy(() => observer.disconnect());
+    });
   }
 
-  /**
-   * Escolha de um marco. Por toque ou mouse (D-098), se o painel de leitura estiver fora da vista
-   * (empilhado abaixo do mapa, a ≤ 1024 e no celular), a página rola até o topo dele. Pelo teclado
-   * nada se move: o foco segue no marco.
-   */
-  protected selectMilestone(id: string, fromPanel = false): void {
-    this.milestoneId.set(id);
-    if (!this.pointer) return;
-    afterNextRender(
-      () => {
-        const panel = this.window?.document.getElementById('diary-milestone');
-        if (!panel || !this.window) return;
-        const top = panel.getBoundingClientRect().top;
-        const header =
-          this.window.document.querySelector('app-site-header')?.getBoundingClientRect().bottom ??
-          0;
-        // Dos botões do próprio painel, só se o título saiu pelo topo (folga de 40 px): o botão não
-        // muda de lugar a cada toque.
-        if (fromPanel ? top >= header - 40 : top >= header && top <= this.window.innerHeight * 0.6)
-          return;
-        panel.scrollIntoView({
-          block: 'start',
-          behavior: this.reducedMotion() ? 'auto' : 'smooth',
-        });
-      },
-      { injector: this.injector },
-    );
+  /** Marco em leitura dentro do capítulo: -1 antes dele; n (o total) depois do último. */
+  protected indexIn(c: DiaryChapterView): number {
+    const first = c.entries[0]?.order ?? 0;
+    return Math.max(-1, Math.min(this.order() - first, c.entries.length));
   }
 
-  protected step(delta: 1 | -1): void {
-    const entries = this.chapter().entries;
-    const target = entries[this.index() + delta];
-    if (target) this.selectMilestone(target.id, true);
-  }
-
-  private reducedMotion(): boolean {
-    return this.window?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  /** Ponte com o Inventário: pede o cartucho do projeto (o Inventário insere e se mostra). */
+  protected insert(project: string): void {
+    this.inventory.load(project);
   }
 }
