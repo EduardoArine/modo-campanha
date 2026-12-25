@@ -1768,7 +1768,7 @@ Status possíveis: `Aceita` · `Proposta` · `Substituída` · `Rejeitada`
 - **Data:** 2026-12-25
 - **Decisão do Eduardo:** descartar os minijogos (D-104). O esforço vai para o conteúdo: prova real dos projetos (telas e vídeos, que ele vai levantar) e os modos da D-106.
 - **O que fica:** as branches `feat/system-horizon-minigames` e `claude/gallant-franklin-ee6a0b` continuam no repositório como histórico, sem merge. O teaser da Hero (D-068) não muda.
-- **Em aberto:** o SYSTEM HORIZON interativo sem minijogos (D-103, `feat/system-horizon-mvp`) não foi decidido; segue sem merge.
+- **Em aberto:** o SYSTEM HORIZON interativo sem minijogos (D-103, `feat/system-horizon-mvp`) não foi decidido; segue sem merge. Descartado depois, em D-110.
 - **Status:** decidido.
 
 ## D-108 — Notas de atualização
@@ -1792,3 +1792,11 @@ Status possíveis: `Aceita` · `Proposta` · `Substituída` · `Rejeitada`
 - **Currículo:** os dois PDFs (`public/assets/cv/`) foram editados a pedido do Eduardo, sobre os arquivos que ele enviou: título no cabeçalho, linha de apoio ("Produto / IA aplicada / Gamificação") e o início do perfil profissional ("Engenheiro de software com atuação…"), com a mesma fonte (Noto Sans); o resto do arquivo não mudou. O arquivo-fonte do currículo, fora do repositório, ainda tem o título antigo. Os docs históricos (`docs/02`, `docs/12`, `docs/15`) ficam como registro da época.
 - **Validação:** 203 testes, Prettier e `build`; título conferido no HTML pré-renderizado de `/` e `/en`.
 - **Status:** aprovado pelo Eduardo e publicado em 2026-12-25.
+
+## D-110 — SYSTEM HORIZON interativo descartado
+
+- **Data:** 2026-12-25
+- **Decisão do Eduardo:** descartar também o SYSTEM HORIZON interativo (proposta D-069, implementação D-103), depois dos minijogos (D-107). O foco segue no conteúdo: prova real dos projetos e leitura rápida.
+- **O que fica:** o teaser da Hero e do MC-001 (D-068) não muda; SYSTEM HORIZON continua sendo o MC-001, como experiência narrativa em demonstração. A branch `feat/system-horizon-mvp` fica no repositório como histórico, sem merge, junto com as dos minijogos. `docs/23` passa a ser histórico.
+- **Consequências:** o personagem definitivo do teaser deixa de ser urgente (o provisório está aprovado para a publicação, D-084); a FASE 6 (segredos) e o Progress (`docs/26`) não dependem mais do jogo e continuam sem decisão.
+- **Status:** decidido.
