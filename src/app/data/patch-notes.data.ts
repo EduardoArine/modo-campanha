@@ -36,8 +36,9 @@ export const PATCH_NOTES: readonly PatchNote[] = [
         en: 'This patch notes page.',
       },
       {
-        'pt-BR': 'Correção: os botões da capa do SYSTEM HORIZON agora cabem na tela do portátil.',
-        en: 'Fix: the SYSTEM HORIZON cover buttons now fit the handheld screen.',
+        'pt-BR':
+          'Correções no celular: os botões da capa do SYSTEM HORIZON cabem na tela do portátil e o botão dos comentários ficou menor.',
+        en: 'Phone fixes: the SYSTEM HORIZON cover buttons fit the handheld screen, and the commentary button is smaller.',
       },
     ],
   },
