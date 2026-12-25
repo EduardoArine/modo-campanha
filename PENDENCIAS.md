@@ -17,6 +17,7 @@ Estado: `main` publicada com a D-102 e o filtro CRT (D-105). Publicados em 2026-
 
 ## 1. Publicar (deploy)
 
+- [x] Publicado em 2026-12-25: botão dos comentários compacto no celular.
 - [x] Publicado em 2026-12-25: título "Engenheiro de Software" e nova linha de foco (D-109), com os PDFs do currículo. Falta você conferir no ar.
 - [x] Publicado em 2026-12-25: página de notas de atualização (D-108). Falta você conferir no ar.
 - [x] Publicado em 2026-12-25 (PR #14): botões da capa do MC-001 no celular e verificação automática de PRs (`ci.yml`).
