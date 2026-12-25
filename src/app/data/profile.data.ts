@@ -9,8 +9,8 @@ export const PLAYER_PROFILE: PlayerProfile = {
     en: 'Software Engineer',
   },
   focusLine: {
-    'pt-BR': 'IA • Produto • Desenvolvimento • Gamificação',
-    en: 'AI • Product • Development • Gamification',
+    'pt-BR': 'Produto • IA aplicada • Gamificação',
+    en: 'Product • Applied AI • Gamification',
   },
   summary: {
     'pt-BR':

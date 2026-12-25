@@ -54,7 +54,7 @@ describe('HeroSection', () => {
       'MC-01 PROFESSIONAL PORTFOLIO',
     );
     expect(el.querySelector('.focus')?.textContent).toBe(
-      'AI • Product • Development • Gamification',
+      'Product • Applied AI • Gamification',
     );
     expect(el.querySelector('.motto')?.textContent).toBe('Real XP. No persona.');
     expect(el.querySelector('.actions a')?.textContent).toContain('Explore the campaign');

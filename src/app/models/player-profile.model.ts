@@ -29,7 +29,7 @@ export interface PlayerProfile {
   /** Nome próprio: igual nos dois idiomas. */
   name: string;
   role: Localized;
-  /** Linha de áreas (ex.: "IA • Produto • Desenvolvimento • Gamificação"). */
+  /** Linha de áreas (ex.: "Produto • IA aplicada • Gamificação"). */
   focusLine: Localized;
   /** Texto humano curto do Hero. */
   summary: Localized;

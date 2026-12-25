@@ -1787,7 +1787,8 @@ Status possíveis: `Aceita` · `Proposta` · `Substituída` · `Rejeitada`
 - **Data:** 2026-12-25
 - **Decisão do Eduardo:** trocar "Desenvolvedor de Produtos Digitais" por **"Engenheiro de Software"** (en: "Software Engineer"), sem "Sênior". O título anterior não é um cargo que o mercado reconhece.
 - **Onde mudou:** `PlayerProfile.role` (Hero, Status do Jogador, speedrun), a primeira frase de "Sobre a jornada" ("Sou engenheiro de software e atuo na interseção…"), o texto alternativo da imagem de compartilhamento e as duas imagens `og-image-*.png`, geradas de novo por `render-og.mjs` (só o título muda). `README.md` e `CLAUDE.md` acompanham.
-- **O que não mudou:** a linha de foco ("IA • Produto • Desenvolvimento • Gamificação"), o resumo da Hero e a descrição do site, que falam de produtos digitais como área de atuação, não como cargo. Hero e Player Status estavam congelados; só o texto mudou, a pedido.
+- **Linha de foco:** de "IA • Produto • Desenvolvimento • Gamificação" para **"Produto • IA aplicada • Gamificação"** (en: "Product • Applied AI • Gamification"); "Desenvolvimento" ficou redundante com o título. Aprovada pelo Eduardo.
+- **O que não mudou:** o resumo da Hero e a descrição do site, que falam de produtos digitais como área de atuação, não como cargo. Hero e Player Status estavam congelados; só o texto mudou, a pedido.
 - **Fora do repositório:** os dois PDFs do currículo trazem o título antigo no cabeçalho; são arquivos do Eduardo, que os exporta de novo. Os docs históricos (`docs/02`, `docs/12`, `docs/15`) ficam como registro da época.
 - **Validação:** 203 testes, Prettier e `build`; título conferido no HTML pré-renderizado de `/` e `/en`.
-- **Status:** implementado na branch `feat/title-software-engineer`; aguardando o ok do Eduardo para publicar.
+- **Status:** aprovado pelo Eduardo e publicado em 2026-12-25.
