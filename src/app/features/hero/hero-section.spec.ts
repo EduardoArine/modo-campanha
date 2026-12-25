@@ -53,9 +53,7 @@ describe('HeroSection', () => {
     expect(el.querySelector('.eyebrow')?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
       'MC-01 PROFESSIONAL PORTFOLIO',
     );
-    expect(el.querySelector('.focus')?.textContent).toBe(
-      'Product • Applied AI • Gamification',
-    );
+    expect(el.querySelector('.focus')?.textContent).toBe('Product • Applied AI • Gamification');
     expect(el.querySelector('.motto')?.textContent).toBe('Real XP. No persona.');
     expect(el.querySelector('.actions a')?.textContent).toContain('Explore the campaign');
     expect(el.querySelector('.actions a')?.getAttribute('href')).toBe('/en#player-status');
