@@ -28,8 +28,8 @@ export const PATCH_NOTES: readonly PatchNote[] = [
         en: 'Developer commentary: a mode that shows the decisions behind each section.',
       },
       {
-        'pt-BR': 'Novo título profissional: Engenheiro de Software.',
-        en: 'New professional title: Software Engineer.',
+        'pt-BR': 'Novo título profissional: Engenheiro de Software, também no currículo em PDF.',
+        en: 'New professional title: Software Engineer, also in the PDF résumé.',
       },
       {
         'pt-BR': 'Esta página de notas de atualização.',
