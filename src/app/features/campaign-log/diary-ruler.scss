@@ -1,4 +1,6 @@
 // Linha do tempo do Diário (D-111): faixas por capítulo, pontos por marco. Só navegação.
+// < 768: uma faixa por linha (nome à esquerda, pontos à direita), para cada ponto ter área de
+// toque confortável; ≥ 768: as três faixas lado a lado.
 @use 'mc' as *;
 
 :host {
@@ -11,13 +13,40 @@ ol {
 }
 
 .ruler {
-  display: flex;
-  gap: space(2);
+  display: grid;
+  gap: space(1);
+
+  @include mq(md) {
+    display: flex;
+    gap: space(2);
+  }
 }
 
 .band {
-  flex: 1 1 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: space(3);
+  align-items: center;
   min-width: 0;
+
+  @include mq(md) {
+    display: block;
+    flex: 1 1 0;
+  }
+}
+
+// No celular, o período fica sob o número do capítulo, na coluna da esquerda.
+.when {
+  grid-column: 1;
+  grid-row: 2;
+  // Coluna comum às três faixas: o maior rótulo ("2018 — ATUAL") cabe sem quebrar.
+  min-width: 7rem;
+  white-space: nowrap;
+}
+
+.points {
+  grid-column: 2;
+  grid-row: 1 / span 2;
 }
 
 .name,
@@ -67,9 +96,13 @@ ol {
 .point {
   display: grid;
   place-items: center;
-  height: space(6);
+  height: 2.75rem;
   color: var(--mc-text-muted);
   text-decoration: none;
+
+  @include mq(md) {
+    height: space(6);
+  }
 
   &::before {
     content: '';
