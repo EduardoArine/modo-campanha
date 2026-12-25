@@ -1,7 +1,7 @@
 # Pendências — Modo Campanha
 
 Lista viva do que falta decidir, aprovar ou fazer. Atualize ao concluir um item (marque `[x]` ou apague a linha).
-Última atualização: 2026-12-25.
+Última atualização: 2026-12-25. O `CLAUDE.md` teve a seção de roadmap reescrita como "Estado atual e regras por área" (mesmas regras, sem o histórico, que fica em `docs/09` e `docs/10`).
 
 ## Para retomar em outra máquina
 
