@@ -14,6 +14,35 @@ export interface PatchNote {
 // Ao publicar, acrescente a entrada no topo. Textos PROPOSTA, aguardando a revisão do Eduardo.
 export const PATCH_NOTES: readonly PatchNote[] = [
   {
+    date: '2026-12-29',
+    decisions: ['D-112'],
+    title: {
+      'pt-BR': 'Hero com cara de portfólio',
+      en: 'A Hero that reads like a portfolio',
+    },
+    changes: [
+      {
+        'pt-BR':
+          'A primeira tela agora abre com a pessoa: nome como título, foto ao lado e "MODO CAMPANHA" como etiqueta do sistema.',
+        en: 'The first screen now opens with the person: the name as the title, the photo beside it, and "MODO CAMPANHA" as the system label.',
+      },
+      {
+        'pt-BR':
+          'Faixa de fatos contados: tempo de carreira, projetos publicados e habilidades, os mesmos números do speedrun.',
+        en: 'A strip of counted facts: years in tech, published projects, and skills, the same numbers as the speedrun.',
+      },
+      {
+        'pt-BR':
+          'A TV da mesa passa as capas dos cartuchos; clicar nela abre o projeto no Inventário.',
+        en: 'The TV on the desk cycles through the cartridge covers; clicking it opens the project in the Inventory.',
+      },
+      {
+        'pt-BR': 'Dois botões no lugar de quatro; GitHub e LinkedIn viraram ícones.',
+        en: 'Two buttons instead of four; GitHub and LinkedIn became icons.',
+      },
+    ],
+  },
+  {
     date: '2026-12-25',
     decisions: ['D-106', 'D-108', 'D-109', 'D-111'],
     title: {

@@ -17,7 +17,7 @@ Estado: `main` publicada com a D-102 e o filtro CRT (D-105). Publicados em 2026-
 
 ## 1. Publicar (deploy)
 
-- [ ] **Hero com cara de portfólio (D-112)**, na branch `feat/hero-portfolio`: nome como título, foto, faixa de fatos, dois botões e a TV passando as capas dos cartuchos. Falta abrir o PR, mesclar e publicar (com a nota em `patch-notes.data.ts`).
+- [x] Publicado em 2026-12-29: Hero com cara de portfólio (D-112): nome como título, foto, faixa de fatos, dois botões e a TV passando as capas dos cartuchos. Falta você conferir no ar, no computador e no celular.
 - [ ] Erro encontrado no Diário publicado: quatro bordas usam um token que não existe (`--mc-border`) e saem na cor do texto, mais fortes que o previsto (`diary-stage`, `diary-ruler`, `diary-story`). Corrigir muda um pouco o visual aprovado; decidir.
 - [x] Publicado em 2026-12-25: linha do tempo do Diário com uma faixa por linha no celular (pontos maiores para o toque).
 - [x] Publicado em 2026-12-25: link do cartucho de volta ao Diário ("Ler a história deste projeto no Diário de Campanha", abaixo da estação do Inventário; D-111). Falta você conferir no ar.
