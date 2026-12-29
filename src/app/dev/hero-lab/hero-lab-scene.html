@@ -1,0 +1,58 @@
+<div class="frame">
+  <div class="stage">
+    <picture aria-hidden="true">
+      <source
+        media="(min-width: 768px)"
+        [attr.srcset]="background.full.srcset"
+        sizes="(min-width: 1200px) 100vw, (min-width: 1024px) 88vw, 119vw"
+      />
+      <img
+        [src]="background.mobile.src"
+        [srcset]="background.mobile.srcset"
+        sizes="100vw"
+        [width]="background.mobile.width"
+        [height]="background.mobile.height"
+        alt=""
+        decoding="async"
+        fetchpriority="high"
+      />
+    </picture>
+    <app-system-horizon-screen class="crt" [playback]="playback" [quad]="glass" />
+    @if (covers()) {
+      <!-- Capas dos outros cartuchos, atrás do tubo, na mesma perspectiva do vidro. -->
+      <div class="crt slides" aria-hidden="true" #slides>
+        <div class="warp" [style.transform]="warp()">
+          @for (project of projects; track project.id; let i = $index) {
+            @if (i > 0 && project.cartridge.artwork; as art) {
+              <div class="slide" [class.is-on]="i === index()">
+                <img [src]="art.src" [attr.srcset]="art.srcset ?? null" sizes="360px" alt="" />
+                <p class="caption">
+                  <span class="serial">{{ project.serial }}</span>
+                  {{ locale.pick(project.title) }}
+                </p>
+              </div>
+            }
+          }
+        </div>
+      </div>
+      <!-- A tela é um atalho para o cartucho que está passando. -->
+      <button
+        type="button"
+        class="crt hit"
+        [attr.aria-label]="
+          'Ver ' + current().serial + ' ' + locale.pick(current().title) + ' no Inventário'
+        "
+        (click)="open()"
+      ></button>
+    }
+  </div>
+</div>
+
+<button
+  type="button"
+  class="toggle"
+  [attr.aria-label]="playback.playing() ? ui().systemHorizon.pause : ui().systemHorizon.play"
+  (click)="playback.toggle()"
+>
+  <mc-icon [name]="playback.playing() ? 'pause' : 'play'" />
+</button>

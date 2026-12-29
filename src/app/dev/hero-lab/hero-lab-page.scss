@@ -1,0 +1,230 @@
+// PROTÓTIPO DEV-ONLY da Hero. Base copiada de hero-section.scss (estrutura, layout, eyebrow);
+// o resto é a proposta: nome como título, etiqueta da marca, foto, faixa de fatos, ícones.
+@use 'mc' as *;
+
+:host {
+  display: block;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  // O fundo pode passar da coluna; nunca cria scroll horizontal.
+  overflow-x: clip;
+  // Base menor: a seção seguinte já traz o próprio espaço de seção (ritmo 03-A).
+  padding-block: space(8) space(6);
+
+  // Desktop: composição única na primeira dobra, na proporção do fundo (16:9), limitada à altura
+  // útil da janela.
+  @include mq(xl) {
+    min-height: min(56.25vw, calc(100svh - var(--mc-header-height)));
+    grid-template-rows: 1fr;
+  }
+}
+
+// Sem posicionamento: no desktop a cena absoluta (app-hero-scene) se posiciona pela Hero inteira.
+.layout {
+  grid-row: 1;
+  @include columns;
+  align-items: center;
+  align-self: center;
+  row-gap: space(7);
+}
+
+// O texto fica sempre acima do fundo.
+.content {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: start;
+
+  @include mq(lg) {
+    grid-column: 1 / 7;
+  }
+}
+
+// Etiqueta de sistema: MC-01 em tag + tipo do portfólio.
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+  margin: 0;
+  @include type(label);
+  color: var(--mc-text-muted);
+}
+
+.tag {
+  padding: space(1) space(2);
+  border: var(--mc-border-width-default) solid var(--mc-accent);
+  color: var(--mc-accent);
+}
+
+.tag,
+.brand {
+  white-space: nowrap;
+}
+
+.brand {
+  color: var(--mc-accent);
+}
+
+// No celular, a etiqueta fica só com o sistema e a marca.
+.kind {
+  display: none;
+
+  @include mq(md) {
+    display: inline;
+  }
+}
+
+.lab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(4);
+  padding: space(2) space(4);
+  @include type(caption);
+  color: var(--mc-text-muted);
+  background: var(--mc-elevated);
+
+  a {
+    color: var(--mc-text);
+  }
+
+  [aria-current] {
+    color: var(--mc-accent);
+  }
+}
+
+// Foto real + nome: a pessoa abre a página.
+.who {
+  display: grid;
+  gap: space(5);
+  align-items: center;
+  margin-top: space(5);
+
+  &.has-photo {
+    grid-template-columns: auto minmax(0, 1fr);
+
+    // Com a foto ao lado, o nome cabe em uma linha um pouco menor.
+    .name {
+      font-size: clamp(2.25rem, 4vw, 3.5rem);
+    }
+  }
+}
+
+.photo {
+  width: 5.5rem;
+  height: 5.5rem;
+  border: var(--mc-border-width-strong) solid var(--mc-accent);
+  border-radius: var(--mc-radius-sm);
+  object-fit: cover;
+
+  @include mq(md) {
+    width: 7rem;
+    height: 7rem;
+  }
+}
+
+.name {
+  margin: 0;
+  @include type(name);
+  // Maior que o papel `name` (o título da Hero agora é o nome): 40 → 72 px.
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1;
+  color: var(--mc-text);
+}
+
+.role {
+  margin: space(3) 0 0;
+  @include type(title-l);
+  font-weight: 600;
+  color: var(--mc-accent);
+}
+
+.focus {
+  margin: space(1) 0 0;
+  @include type(body);
+  color: var(--mc-text-muted);
+}
+
+.summary {
+  max-width: 27.6em;
+  margin: space(5) 0 0;
+  @include type(body-l);
+  color: var(--mc-text-secondary);
+}
+
+.motto {
+  margin: space(3) 0 0;
+  @include type(body);
+  font-weight: 600;
+  color: var(--mc-text);
+}
+
+// Faixa de fatos: linhas finas, como a ficha técnica no verso de uma caixa.
+.facts {
+  display: grid;
+  margin: space(5) 0 0;
+  padding: 0;
+  border-block: var(--mc-border-width-default) solid var(--mc-border);
+  list-style: none;
+  @include type(label);
+  color: var(--mc-text);
+
+  // Celular: um fato por linha; a partir de 768, os três lado a lado.
+  @include mq(md) {
+    display: flex;
+  }
+
+  li {
+    padding: space(2) 0;
+    text-transform: uppercase;
+
+    & + li {
+      border-block-start: var(--mc-border-width-default) solid var(--mc-border);
+    }
+
+    @include mq(md) {
+      padding: space(3) space(4);
+
+      &:first-child {
+        padding-inline-start: 0;
+      }
+
+      & + li {
+        border-block-start: 0;
+        border-inline-start: var(--mc-border-width-default) solid var(--mc-border);
+      }
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(4);
+  margin-top: space(6);
+}
+
+.links {
+  display: flex;
+  gap: space(1);
+}
+
+.icon-link {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--mc-text-muted);
+
+  &:hover {
+    color: var(--mc-text);
+  }
+
+  &:focus-visible {
+    outline: var(--mc-border-width-strong) solid var(--mc-focus-ring);
+  }
+}

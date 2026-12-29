@@ -1,0 +1,87 @@
+<nav class="lab-bar" aria-label="Hero lab">
+  <span>PROTÓTIPO · Hero · só no ambiente de desenvolvimento</span>
+  @for (item of variants; track item.id) {
+    <a
+      routerLink="."
+      [queryParams]="{ v: item.id }"
+      [attr.aria-current]="variant() === item.id ? 'page' : null"
+      >{{ item.label }}</a
+    >
+  }
+</nav>
+
+@if (variant() === 'atual') {
+  <app-hero-section />
+} @else {
+  @let photo = variant() === 'b';
+  <section id="hero" class="hero mc-page-grid" aria-labelledby="hero-title">
+    <div class="layout">
+      <div class="content">
+        <!-- A marca vira etiqueta de sistema; quem lidera é a pessoa. -->
+        <p class="eyebrow">
+          <span class="tag">{{ ui().crt.identification }}</span>
+          <span class="brand" lang="pt-BR">{{ ui().brand.name }}</span>
+          <span class="kind">· {{ ui().hero.eyebrow }}</span>
+        </p>
+
+        <div class="who" [class.has-photo]="photo">
+          @if (photo && profile.photo; as image) {
+            <img
+              class="photo"
+              [src]="image.src"
+              [srcset]="image.srcset"
+              sizes="112px"
+              [width]="image.width"
+              [height]="image.height"
+              [alt]="locale.pick(image.alt)"
+            />
+          }
+          <div>
+            <h1 id="hero-title" class="name">{{ profile.name }}</h1>
+            <p class="role">{{ locale.pick(profile.role) }}</p>
+            <p class="focus">{{ locale.pick(profile.focusLine) }}</p>
+          </div>
+        </div>
+
+        <p class="summary">{{ locale.pick(profile.summary) }}</p>
+        <p class="motto">{{ locale.pick(profile.motto) }}</p>
+
+        <!-- Fatos contados, como o verso de uma caixa de jogo: só o que o site já publica. -->
+        <ul class="facts" role="list">
+          <li>{{ locale.pick(profile.status.xp.value) }}</li>
+          <li>{{ projects.length }} {{ ui().speedrun.factProjects }}</li>
+          <li>{{ skillCount }} {{ ui().speedrun.factSkills }}</li>
+        </ul>
+
+        <div class="actions">
+          <a mcAction [routerLink]="locale.homePath()" fragment="player-status">
+            {{ ui().cta.explore }} <mc-icon name="arrow-down" />
+          </a>
+          <button mcAction="secondary" type="button" (click)="modes.speedrunOpen.set(true)">
+            <mc-icon name="play" /> {{ ui().speedrun.open }}
+          </button>
+          <!-- GitHub e LinkedIn: ícones discretos (também estão no Contato). -->
+          <div class="links">
+            @for (link of socialLinks; track link.kind) {
+              <a
+                class="icon-link"
+                [href]="link.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="link.label + ' ' + ui().a11y.newTab"
+              >
+                <mc-icon [name]="link.kind === 'github' ? 'github' : 'linkedin'" [size]="24" />
+              </a>
+            }
+          </div>
+        </div>
+      </div>
+
+      <app-hero-lab-scene [covers]="variant() === 'b'" />
+    </div>
+  </section>
+}
+
+<!-- O Inventário real, para testar o clique na TV (versão B). -->
+<app-project-inventory-section />
+<app-speedrun-dialog />

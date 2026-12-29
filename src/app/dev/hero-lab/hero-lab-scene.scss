@@ -1,0 +1,179 @@
+// PROTÓTIPO DEV-ONLY: cópia de hero-scene.scss + as capas dos cartuchos na TV (.slides, .hit).
+@use 'mc' as *;
+
+:host {
+  position: relative;
+  grid-column: 1 / -1;
+  // Tablet/mobile: sangra até as bordas da janela, abaixo do texto.
+  margin-inline: calc(-1 * var(--mc-page-margin));
+  aspect-ratio: 1;
+  // Imagem mostrada: recorte quadrado no mobile (HERO_BACKGROUND.mobile, x 628–1569 da fonte).
+  --ar: 1;
+  --pos: 50%;
+  // Caixa da tela na imagem mostrada (fonte 1672 × 941: x 1152,5–1480, y 149,5–405; folga só lateral);
+  // os cantos dentro dela (perspectiva da TV) estão em HERO_CRT_GLASS.
+  --sx: 55.74%;
+  --sw: 34.8%;
+  // Máscara (local): opaca entre --x1/--x2 e --y1/--y2, dissolvendo até --x0 e as bordas.
+  --x0: 0%;
+  --x1: 12%;
+  --x2: 88%;
+  --y1: 18%;
+  --y2: 78%;
+
+  // Tablet: imagem inteira, 3:2.
+  @include mq(md) {
+    aspect-ratio: 3 / 2;
+    --ar: 1672 / 941;
+    --pos: 80%;
+    --sx: 68.93%;
+    --sw: 19.59%;
+  }
+
+  // Desktop compacto: ao lado do texto (colunas 7–12), sangrando só à direita.
+  @include mq(lg) {
+    grid-column: 7 / -1;
+    margin-inline: 0 calc(-1 * var(--mc-page-margin));
+    aspect-ratio: 1;
+    --pos: 100%;
+    --x1: 30%;
+    --x2: 100%;
+    --y1: 22%;
+  }
+
+  // Desktop: a Hero inteira, ancorada à direita; a máscara escurece a esquerda até depois do
+  // texto (o resumo nunca fica sobre objetos claros da imagem); a base dissolve.
+  @include mq(xl) {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 0;
+    margin: 0;
+    aspect-ratio: 1672 / 941;
+    --x0: 34%;
+    --x1: 62%;
+    --y1: 0%;
+    --y2: 80%;
+  }
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image:
+    linear-gradient(to right, transparent var(--x0), var(--mc-bg) var(--x1) var(--x2), transparent),
+    linear-gradient(to bottom, transparent, var(--mc-bg) var(--y1) var(--y2), transparent);
+  mask-composite: intersect;
+}
+
+.stage {
+  position: absolute;
+  top: 0;
+  left: var(--pos);
+  height: 100%;
+  aspect-ratio: var(--ar);
+  translate: calc(-1 * var(--pos)) 0;
+}
+
+// A imagem fica na frente: o tubo é transparente e o aro, o cartucho e os cantos curvos da foto
+// recortam a tela naturalmente (sem clip-path nem raio).
+img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+// Tela do SYSTEM HORIZON atrás do tubo. Antes do teaser, o tubo mostra o fundo escuro (TV
+// desligada); o teaser entra ligando o CRT.
+.crt {
+  position: absolute;
+  left: var(--sx);
+  top: 15.89%;
+  width: var(--sw);
+  height: 27.15%;
+}
+
+// Pausar/reproduzir (WCAG 2.2.2): pequeno, no canto inferior do visual, sem competir com os CTAs.
+.toggle {
+  position: absolute;
+  right: space(3);
+  bottom: space(3);
+  display: grid;
+  place-items: center;
+  // 44 px: alvo de toque recomendado (D-102; era space(6) = 32 px). Fora da escala de spacing,
+  // como os ladrilhos de 2,75 rem do Player Status.
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: var(--mc-border-width-default) solid var(--mc-border-subtle);
+  background: var(--mc-bg);
+  color: var(--mc-text-muted);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--mc-text);
+  }
+}
+
+// Capas: mesma caixa da tela; cada uma entra em fade por cima da demonstração.
+.warp {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  // Folga do aro: o tubo é abaulado e corta os cantos.
+  padding: 5% 6% 7%;
+  background: var(--mc-bg);
+  opacity: 0;
+  transition: opacity 500ms ease-out;
+
+  &.is-on {
+    opacity: 1;
+  }
+
+  img {
+    z-index: 0;
+    min-height: 0;
+    object-fit: contain;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.caption {
+  margin: 0;
+  overflow: hidden;
+  @include type(caption);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--mc-text);
+  background: var(--mc-bg);
+}
+
+.serial {
+  color: var(--mc-accent);
+}
+
+// Área de clique sobre o vidro (a imagem fica na frente das telas).
+.hit {
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--mc-border-width-strong) solid var(--mc-focus-ring);
+  }
+}
