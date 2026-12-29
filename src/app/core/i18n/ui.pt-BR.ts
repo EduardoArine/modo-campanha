@@ -31,6 +31,8 @@ export const UI_PT_BR = {
   hero: {
     // O código MC-01 vem de crt.identification, numa etiqueta própria (D-063).
     eyebrow: 'PORTFÓLIO PROFISSIONAL',
+    // Nome acessível da TV da Hero (D-112), seguido do código e do nome do cartucho.
+    screenShortcut: 'Ver no Inventário:',
   },
   a11y: {
     newTab: '(abre em nova aba)',

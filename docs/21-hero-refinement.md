@@ -391,3 +391,21 @@ Dois refinamentos pedidos pelo Eduardo, só no `mc-crt-front` do Project Invento
   - página inteira idêntica fora do vidro do Inventory;
   - Lighthouse inalterado: mobile 82, desktop 99, acessibilidade 100;
   - testes e builds passam, sem aviso de orçamento de CSS.
+
+## 11. Hero com cara de portfólio (D-112)
+
+Pedido do Eduardo: a Hero precisava parecer mais um portfólio, sem perder o vintage. A imagem de fundo e o teaser não mudaram; mudou a coluna de texto e a TV ganhou uma camada.
+
+- **Coluna de texto** (`hero-section`), de cima para baixo:
+  - etiqueta `MC-01` + `MODO CAMPANHA` (laranja) + `· PORTFÓLIO PROFISSIONAL` (só a partir de 768 px);
+  - foto real (88 px; 112 px a partir de 768) ao lado do H1 "Eduardo Arine" (36 → 56 px), cargo em laranja e linha de foco;
+  - resumo e lema (uma linha em negrito, sem o marcador ▶);
+  - faixa de fatos contados (`.facts`): os três lado a lado a partir de 1200 px, um por linha abaixo disso;
+  - "Explorar campanha" (primary), "Speedrun" (secondary) e os ícones de GitHub e LinkedIn.
+- **TV de vitrine** (`hero-covers`, dentro do bloco adiado da cena):
+  - ocupa a caixa do vidro (classe `.crt` da cena) e usa `quadTransform` com `HERO_CRT_GLASS`, como a tela do teaser;
+  - as capas ficam **atrás** da imagem (o tubo é transparente, D-080), com folga de 5% / 6% / 7% para o aro não cortar; cada uma traz a arte do rótulo (`contain`) e a legenda `MC-NNN Nome`;
+  - o botão `.hit` fica **na frente** da imagem; o nome acessível é "Ver no Inventário: MC-NNN Nome" (`ui.hero.screenShortcut`);
+  - índice 0 é o primeiro cartucho (MC-001): nenhuma capa, a demonstração aparece;
+  - só troca enquanto a demonstração toca; pausado, depois das 3 voltas ou com movimento reduzido, para onde estiver (com movimento reduzido, nunca sai da demonstração).
+- **Validação:** 390, 820, 1100 e 1440 px, pt e en, sem rolagem horizontal e sem erros no console; clique na TV carrega o cartucho certo no Inventário; foco por teclado chega ao botão da TV; com movimento reduzido, nenhuma capa aparece. Testes e builds passam, sem aviso de orçamento de CSS.

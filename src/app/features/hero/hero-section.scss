@@ -1,4 +1,4 @@
-// Hero (docs/12 §8; refinamento D-063; fundo D-067, docs/21 §7). Desktop: o fundo aprovado ocupa a
+// Hero (docs/12 §8; fundo D-067, docs/21 §7; hierarquia de portfólio D-112, docs/21 §11). Desktop: o fundo aprovado ocupa a
 // Hero inteira (ancorado à direita, na proporção da imagem) e o conteúdo fica na área escura da
 // esquerda. Desktop compacto: imagem nas colunas 7–12. Tablet/mobile: conteúdo, depois a imagem.
 @use 'mc' as *;
@@ -45,7 +45,7 @@
   }
 }
 
-// Etiqueta de sistema: MC-01 em tag + tipo do portfólio.
+// Etiqueta de sistema: MC-01 em tag + marca + tipo do portfólio.
 .eyebrow {
   display: flex;
   align-items: center;
@@ -61,33 +61,60 @@
   color: var(--mc-accent);
 }
 
-// Marca em display: maior que o H1, mas não é o H1 (D-026). Único uso validado da Pixelify (D-029).
-// Gradiente laranja (claro → marca) dá volume sem glow.
-.brand-display {
-  margin: space(4) 0 0;
-  @include type(display-hero);
-  color: var(--mc-accent);
-  background: linear-gradient(to bottom, var(--mc-accent-hover) 10%, var(--mc-accent) 60%);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+.tag,
+.brand {
+  white-space: nowrap;
+}
 
-  // Alto contraste do sistema: texto sólido (o gradiente recortado poderia sumir).
-  @media (forced-colors: active) {
-    background: none;
-    -webkit-text-fill-color: currentColor;
+.brand {
+  color: var(--mc-accent);
+}
+
+// No celular, a etiqueta fica só com o sistema e a marca.
+.kind {
+  display: none;
+
+  @include mq(md) {
+    display: inline;
+  }
+}
+
+// Foto real + nome: a pessoa abre a página.
+.who {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: space(5);
+  align-items: center;
+  margin-top: space(5);
+}
+
+.photo {
+  width: 5.5rem;
+  height: 5.5rem;
+  border: var(--mc-border-width-strong) solid var(--mc-accent);
+  border-radius: var(--mc-radius-sm);
+  object-fit: cover;
+
+  @include mq(md) {
+    width: 7rem;
+    height: 7rem;
   }
 }
 
 .name {
-  margin: space(4) 0 0;
+  margin: 0;
   @include type(name);
+  // O nome é o título da Hero (D-112): acima do papel `name`, 36 → 56 px, numa linha ao lado da foto.
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  line-height: 1;
   color: var(--mc-text);
 }
 
 .role {
-  margin: space(2) 0 0;
+  margin: space(3) 0 0;
   @include type(title-l);
-  color: var(--mc-text);
+  font-weight: 600;
+  color: var(--mc-accent);
 }
 
 .focus {
@@ -97,31 +124,55 @@
 }
 
 .summary {
-  // 46ch da IBM Plex Sans (0,6 em por "0") em em (D-098): com ch, a largura mudava enquanto a fonte
-  // reserva estava ativa e o parágrafo passava de 4 para 3 linhas ao carregar (salto de layout).
   max-width: 27.6em;
   margin: space(5) 0 0;
   @include type(body-l);
   color: var(--mc-text-secondary);
 }
 
-// Assinatura com marcador ▶ (linguagem de sistema, decorativo).
 .motto {
-  display: flex;
-  align-items: center;
-  gap: space(3);
-  margin: space(4) 0 0;
-  @include type(title-l);
+  margin: space(3) 0 0;
+  @include type(body);
   font-weight: 600;
-  color: var(--mc-accent);
+  color: var(--mc-text);
+}
 
-  &::before {
-    content: '';
-    flex: none;
-    width: space(3);
-    height: space(4);
-    background: var(--mc-accent);
-    clip-path: polygon(0 0, 100% 50%, 0 100%);
+// Faixa de fatos: linhas finas, como a ficha técnica no verso de uma caixa.
+.facts {
+  display: grid;
+  margin: space(5) 0 0;
+  padding: 0;
+  border-block: var(--mc-border-width-default) solid var(--mc-border-default);
+  list-style: none;
+  @include type(label);
+  color: var(--mc-text);
+
+  // Até 1199 (coluna estreita): um fato por linha; desktop: os três lado a lado.
+  @include mq(xl) {
+    display: flex;
+    white-space: nowrap;
+  }
+
+  li {
+    padding: space(2) 0;
+    text-transform: uppercase;
+
+    & + li {
+      border-block-start: var(--mc-border-width-default) solid var(--mc-border-default);
+    }
+
+    @include mq(xl) {
+      padding: space(3) space(4);
+
+      &:first-child {
+        padding-inline-start: 0;
+      }
+
+      & + li {
+        border-block-start: 0;
+        border-inline-start: var(--mc-border-width-default) solid var(--mc-border-default);
+      }
+    }
   }
 }
 
@@ -133,9 +184,23 @@
   margin-top: space(6);
 }
 
-// GitHub e LinkedIn: ações secundárias equivalentes (no mobile, numa linha abaixo do CTA).
 .links {
   display: flex;
-  flex-wrap: wrap;
-  gap: space(3);
+  gap: space(1);
+}
+
+.icon-link {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--mc-text-muted);
+
+  &:hover {
+    color: var(--mc-text);
+  }
+
+  &:focus-visible {
+    outline: var(--mc-border-width-strong) solid var(--mc-focus-ring);
+  }
 }

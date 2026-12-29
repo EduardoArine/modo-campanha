@@ -39,7 +39,7 @@ describe('PatchNotesPage', () => {
     const el = await renderAt('/en/patch-notes');
 
     expect(el.querySelector('h1')?.textContent).toContain('PATCH NOTES');
-    expect(el.querySelector('time')?.textContent).toContain('December 25, 2026');
+    expect(el.querySelector('time')?.textContent).toContain('December 29, 2026');
     expect(el.querySelector('.actions a')?.getAttribute('href')).toBe('/en');
     TestBed.tick();
     expect(document.title).toBe('Patch notes — Modo Campanha');

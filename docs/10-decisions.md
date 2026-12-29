@@ -1814,3 +1814,17 @@ Status possíveis: `Aceita` · `Proposta` · `Substituída` · `Rejeitada`
 - **Consequências:** a Home fica bem mais longa (a seção passa de cerca de 950 px para cerca de 15 mil no desktop); por isso o Diário abre com o link "Pular para o contato". Cada capítulo tem um tom de luz por filtro CSS sobre a arte atual (simulação de "um mundo por capítulo"; mapas novos dependem de arte do Eduardo). O caminho de volta entrou em seguida, fora do vidro do CRT: abaixo da estação, o cartucho inserido que tem marco no Diário mostra o link "Ler a história deste projeto no Diário de Campanha".
 - **Aguardando o Eduardo:** o texto do cartão "Próximo marco: ?" e os tons por capítulo.
 - **Status:** publicado em 2026-12-25.
+
+## D-112 — Hero com cara de portfólio: a pessoa primeiro, a TV como vitrine
+
+- **Data:** 2026-12-29
+- **Contexto:** a Hero (APPROVED / FROZEN, D-089) abria com "MODO CAMPANHA" em pixel maior que o nome, sete níveis de texto empilhados, quatro botões de mesmo peso e nenhuma prova de trabalho na primeira tela. O Eduardo pediu uma Hero "mais com cara de portfólio, moderna e vintage ao mesmo tempo".
+- **Processo:** protótipo dev-only (`/dev/hero-lab`, removido depois da escolha; histórico na branch `feat/hero-lab`) com quatro alternativas: A (só hierarquia, fatos e botões), B (A + foto + TV com as capas), C (prateleira 3D de cartuchos no lugar da imagem) e D (carrossel 3D). As versões 3D ficaram de fora: só a frente dos cartuchos tem arte e a cena perde o ambiente da mesa.
+- **Decisão do Eduardo:** versão **B**.
+  1. **A pessoa abre a página.** O H1 "Eduardo Arine" é o maior texto (36 → 56 px, IBM Plex Sans), com a **foto real** (D-082) ao lado e "Engenheiro de Software" em laranja. "MODO CAMPANHA" vira etiqueta de sistema junto do MC-01 (`MC-01 | MODO CAMPANHA · PORTFÓLIO PROFISSIONAL`; no celular, sem o tipo).
+  2. **Faixa de fatos contados**, entre linhas finas: tempo de carreira (`profile.status.xp.value`), projetos publicados no Inventário e habilidades aprovadas do Arsenal. São os mesmos números do speedrun (D-106), calculados dos dados; nada digitado à mão. Abaixo de 1200 px, um fato por linha.
+  3. **Dois botões** (Explorar campanha, Speedrun); GitHub e LinkedIn viram ícones de 44 px com nome acessível (os links com nome continuam no Contato).
+  4. **TV de vitrine** (`hero-covers`): por cima da demonstração do SYSTEM HORIZON, a tela mostra a ilustração do rótulo de cada um dos outros cartuchos publicados (9 s de demonstração, 3,2 s por capa), na mesma perspectiva do vidro. A tela é um botão que leva ao Inventário com o cartucho em exibição (`InventoryRequest`).
+- **O que não muda:** a imagem de fundo e o contrato dela (D-067, D-079, D-089); a base técnica do teaser (D-068: engine, roteiro, timings, 3 voltas, pausa). As capas são uma camada à parte por cima da tela; a pausa e o movimento reduzido param as duas coisas, e as capas só carregam com o teaser (depois do `load`, fora do LCP).
+- **Consequências:** a Pixelify Sans sai da Hero; fica só no nome do Player Card (`display-player`). O papel `display-hero` fica sem uso. A Hero e a cena deixam de ser só decorativas: a cena ganha um segundo elemento interativo (a TV), fora de `aria-hidden`. O "10+ anos em tecnologia" volta a aparecer na Hero (em D-102 tinha ficado só no Player Status), agora como fato da faixa.
+- **Status:** publicado em 2026-12-29.
