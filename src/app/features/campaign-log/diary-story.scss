@@ -6,7 +6,7 @@
   display: block;
   max-width: 36rem;
   padding-inline-start: space(4);
-  border-inline-start: var(--mc-border-width-strong) solid var(--mc-border);
+  border-inline-start: var(--mc-border-width-strong) solid var(--mc-border-default);
   transition:
     opacity 300ms ease-out,
     border-color 300ms ease-out;
@@ -72,7 +72,7 @@ ul {
 .image {
   width: 100%;
   height: auto;
-  border: var(--mc-border-width-default) solid var(--mc-border);
+  border: var(--mc-border-width-default) solid var(--mc-border-default);
   border-radius: var(--mc-radius-sm);
 }
 

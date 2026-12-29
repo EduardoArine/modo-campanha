@@ -13,7 +13,7 @@
   align-items: center;
   margin-inline: calc(-1 * var(--mc-page-margin));
   padding: space(2) var(--mc-page-margin);
-  border-block-end: var(--mc-border-width-default) solid var(--mc-border);
+  border-block-end: var(--mc-border-width-default) solid var(--mc-border-default);
   background: var(--mc-bg);
 
   @include mq(xl) {

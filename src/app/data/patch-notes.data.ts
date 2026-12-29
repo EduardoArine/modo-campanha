@@ -40,6 +40,11 @@ export const PATCH_NOTES: readonly PatchNote[] = [
         'pt-BR': 'Dois botões no lugar de quatro; GitHub e LinkedIn viraram ícones.',
         en: 'Two buttons instead of four; GitHub and LinkedIn became icons.',
       },
+      {
+        'pt-BR':
+          'Correção no Diário: a barra que marca a história em leitura, a moldura das imagens e as linhas da linha do tempo agora aparecem.',
+        en: 'Campaign Log fix: the bar marking the story being read, the image frames, and the timeline rules now show.',
+      },
     ],
   },
   {
