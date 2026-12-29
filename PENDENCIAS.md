@@ -18,7 +18,7 @@ Estado: `main` publicada com a D-102 e o filtro CRT (D-105). Publicados em 2026-
 ## 1. Publicar (deploy)
 
 - [x] Publicado em 2026-12-29: Hero com cara de portfólio (D-112): nome como título, foto, faixa de fatos, dois botões e a TV passando as capas dos cartuchos. Falta você conferir no ar, no computador e no celular.
-- [ ] Erro encontrado no Diário publicado: quatro bordas usam um token que não existe (`--mc-border`) e saem na cor do texto, mais fortes que o previsto (`diary-stage`, `diary-ruler`, `diary-story`). Corrigir muda um pouco o visual aprovado; decidir.
+- [ ] **Bordas do Diário**, na branch `fix/diary-borders`: quatro bordas usavam um token que não existe (`--mc-border`) e por isso **não eram desenhadas**. Com o token certo (`--mc-border-default`) aparecem a barra à esquerda de cada história (laranja na história ativa), a moldura das imagens e as linhas da linha do tempo e do palco compacto. Muda o visual publicado; falta o Eduardo aprovar para mesclar e publicar.
 - [x] Publicado em 2026-12-25: linha do tempo do Diário com uma faixa por linha no celular (pontos maiores para o toque).
 - [x] Publicado em 2026-12-25: link do cartucho de volta ao Diário ("Ler a história deste projeto no Diário de Campanha", abaixo da estação do Inventário; D-111). Falta você conferir no ar.
 - [x] Publicado em 2026-12-25 (PR #21): Diário de Campanha em rolagem (D-111). Falta você conferir no ar e revisar: o texto do cartão "Próximo marco: ?" e os tons de luz por capítulo (filtro sobre a arte atual; mapas novos dependem de arte sua).
