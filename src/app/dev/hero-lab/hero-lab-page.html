@@ -13,7 +13,8 @@
 @if (variant() === 'atual') {
   <app-hero-section />
 } @else {
-  @let photo = variant() === 'b';
+  @let v = variant();
+  @let photo = v !== 'a';
   <section id="hero" class="hero mc-page-grid" aria-labelledby="hero-title">
     <div class="layout">
       <div class="content">
@@ -77,7 +78,11 @@
         </div>
       </div>
 
-      <app-hero-lab-scene [covers]="variant() === 'b'" />
+      @if (v === 'c' || v === 'd') {
+        <app-hero-lab-3d [mode]="v === 'c' ? 'shelf' : 'ring'" />
+      } @else {
+        <app-hero-lab-scene [covers]="v === 'b'" />
+      }
     </div>
   </section>
 }

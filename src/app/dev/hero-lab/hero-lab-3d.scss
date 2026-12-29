@@ -1,0 +1,223 @@
+// PROTÓTIPO DEV-ONLY: cena 3D da Hero. O palco define a perspectiva; os cartuchos são caixas CSS
+// (cart-3d). Tamanhos por --u (unidade da cena), que acompanha a largura disponível.
+@use 'mc' as *;
+
+:host {
+  // Acompanha a largura e a altura da janela, para a cena caber na primeira tela.
+  --u: clamp(15rem, min(34vw, 46svh), 26rem);
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  display: grid;
+  gap: space(4);
+  justify-items: center;
+
+  @include mq(lg) {
+    grid-column: 7 / -1;
+  }
+}
+
+ol,
+p {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: calc(var(--u) * 1.2);
+  perspective: calc(var(--u) * 3.2);
+  // Luz quente atrás dos cartuchos (glow só no visual da Hero).
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--mc-accent) 22%, transparent),
+    transparent
+  );
+}
+
+.pick {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+
+  &:focus-visible {
+    outline: var(--mc-border-width-strong) solid var(--mc-focus-ring);
+    outline-offset: space(1);
+  }
+}
+
+// --- Prateleira ---------------------------------------------------------------------------------
+.featured {
+  position: absolute;
+  top: 4%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(calc(-18deg + var(--ry, 0deg)));
+  transition: transform 200ms ease-out;
+  animation: float 5s ease-in-out infinite;
+}
+
+.big {
+  --w: calc(var(--u) * 0.8);
+  animation: enter 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.shelf {
+  position: absolute;
+  bottom: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(-8deg);
+}
+
+.spines {
+  display: flex;
+  gap: calc(var(--u) * 0.03);
+  align-items: end;
+  transform-style: preserve-3d;
+}
+
+.small {
+  --w: calc(var(--u) * 0.52);
+  // De lombada para fora; a caixa ocupa só a espessura na fila.
+  margin-inline: calc(var(--w) * -0.415);
+  transform: rotateY(90deg);
+  transition: transform 300ms ease-out;
+}
+
+.pick:hover .small,
+.pick.is-on .small {
+  transform: translateY(-14%) rotateY(90deg);
+}
+
+.board {
+  display: block;
+  height: space(2);
+  margin: 0 calc(var(--u) * -0.05);
+  border-top: var(--mc-border-width-strong) solid var(--mc-border-accent);
+  background: var(--mc-elevated);
+}
+
+// --- Carrossel ----------------------------------------------------------------------------------
+.orbit {
+  transform-style: preserve-3d;
+  transform: rotateX(calc(-10deg + var(--rx, 0deg))) rotateY(var(--ry, 0deg));
+  transition: transform 200ms ease-out;
+}
+
+.ring {
+  --r: calc(var(--u) * 0.72);
+  position: relative;
+  width: calc(var(--u) * 0.6);
+  height: calc(var(--u) * 0.43);
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--r) * -1)) rotateY(var(--turn, 0deg));
+  transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  li {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateY(var(--at)) translateZ(var(--r));
+  }
+
+  // Os de trás escurecem (--dim, aplicado nas faces: filtro no item achataria o 3D).
+  [data-far='1'] {
+    --dim: 0.6;
+  }
+
+  [data-far='2'],
+  [data-far='3'] {
+    --dim: 0.32;
+  }
+}
+
+.mid {
+  --w: calc(var(--u) * 0.6);
+}
+
+// --- Projeto escolhido --------------------------------------------------------------------------
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2) space(3);
+  align-items: center;
+  justify-content: center;
+}
+
+.what {
+  display: grid;
+  min-width: 13rem;
+  text-align: center;
+}
+
+.serial,
+.type {
+  @include type(caption);
+  color: var(--mc-text-muted);
+}
+
+.serial {
+  color: var(--mc-accent);
+}
+
+.title {
+  @include type(body);
+  font-weight: 600;
+  color: var(--mc-text);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: var(--mc-border-width-default) solid var(--mc-border);
+  color: var(--mc-text-muted);
+  background: var(--mc-bg);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--mc-text);
+  }
+}
+
+.go {
+  flex-basis: 100%;
+  justify-self: center;
+  max-width: max-content;
+  margin-inline: auto;
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -3%;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: rotateY(-110deg) translateY(30%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured,
+  .big {
+    animation: none;
+  }
+
+  .featured,
+  .orbit,
+  .ring,
+  .small {
+    transition: none;
+  }
+}

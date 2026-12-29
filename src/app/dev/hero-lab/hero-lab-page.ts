@@ -10,9 +10,10 @@ import { INVENTORY_PROJECTS } from '../../features/project-inventory/inventory.p
 import { ProjectInventorySection } from '../../features/project-inventory/project-inventory-section';
 import { SpeedrunDialog } from '../../features/speedrun/speedrun-dialog';
 import { McAction, McIcon } from '../../shared/ui';
+import { HeroLab3d } from './hero-lab-3d';
 import { HeroLabScene } from './hero-lab-scene';
 
-type Variant = 'atual' | 'a' | 'b';
+type Variant = 'atual' | 'a' | 'b' | 'c' | 'd';
 
 /**
  * ⚠️ LABORATÓRIO DEV-ONLY da Hero: duas versões para comparar com a atual (`?v=atual|a|b`).
@@ -28,6 +29,7 @@ type Variant = 'atual' | 'a' | 'b';
     McIcon,
     HeroSection,
     HeroLabScene,
+    HeroLab3d,
     ProjectInventorySection,
     SpeedrunDialog,
   ],
@@ -49,11 +51,13 @@ export class HeroLabPage {
     { id: 'atual', label: 'Atual' },
     { id: 'a', label: 'Versão A' },
     { id: 'b', label: 'Versão B' },
+    { id: 'c', label: 'C · Prateleira 3D' },
+    { id: 'd', label: 'D · Carrossel 3D' },
   ];
 
   private readonly params = toSignal(inject(ActivatedRoute).queryParamMap);
   protected readonly variant = computed<Variant>(() => {
     const v = this.params()?.get('v');
-    return v === 'atual' || v === 'b' ? v : 'a';
+    return v === 'atual' || v === 'b' || v === 'c' || v === 'd' ? v : 'a';
   });
 }
