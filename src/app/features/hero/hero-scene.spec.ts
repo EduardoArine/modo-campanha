@@ -48,7 +48,8 @@ describe('HeroScene', () => {
   it('keeps the background decorative and the pause control as the only interactive element', async () => {
     const { el } = await renderWithTeaser('/');
 
-    expect(el.querySelector('.frame')?.getAttribute('aria-hidden')).toBe('true');
+    // As telas (demonstração e capas, D-112) ficam no bloco adiado, que o teste não carrega.
+    expect(el.querySelector('picture')?.getAttribute('aria-hidden')).toBe('true');
     expect(el.querySelectorAll('img').length).toBe(1);
     expect(el.querySelectorAll('a, button, [tabindex]').length).toBe(1);
     expect(toggle(el).getAttribute('type')).toBe('button');

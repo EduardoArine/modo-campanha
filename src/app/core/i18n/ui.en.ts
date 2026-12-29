@@ -28,6 +28,7 @@ export const UI_EN: UiDictionary = {
   },
   hero: {
     eyebrow: 'PROFESSIONAL PORTFOLIO',
+    screenShortcut: 'See in the Inventory:',
   },
   a11y: {
     newTab: '(opens in a new tab)',

@@ -9,14 +9,9 @@ const loadDesignSystem = () =>
 const loadInventoryLab = () =>
   import('./inventory-lab/inventory-lab-page').then((m) => m.InventoryLabPage);
 
-// Protótipo da Hero (duas versões para comparar com a atual): nunca em produção.
-const loadHeroLab = () => import('./hero-lab/hero-lab-page').then((m) => m.HeroLabPage);
-
 export const DEV_ROUTES: Routes = [
   { path: 'dev/design-system', loadComponent: loadDesignSystem },
   { path: 'en/dev/design-system', loadComponent: loadDesignSystem },
   { path: 'dev/inventory-lab', loadComponent: loadInventoryLab },
   { path: 'en/dev/inventory-lab', loadComponent: loadInventoryLab },
-  { path: 'dev/hero-lab', loadComponent: loadHeroLab },
-  { path: 'en/dev/hero-lab', loadComponent: loadHeroLab },
 ];

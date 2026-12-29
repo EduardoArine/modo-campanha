@@ -1,8 +1,8 @@
 <!-- Fundo aprovado (D-067), decorativo. Sem lazy e com prioridade alta (D-098): no desktop é o maior
      elemento da dobra. -->
-<div class="frame" aria-hidden="true">
+<div class="frame">
   <div class="stage">
-    <picture>
+    <picture aria-hidden="true">
       <source
         media="(min-width: 768px)"
         [attr.srcset]="background.full.srcset"
@@ -21,7 +21,14 @@
     </picture>
     <!-- SYSTEM HORIZON sobre o vidro do CRT da imagem (D-068); só depois do load (não disputa o LCP). -->
     @defer (when teaserReady()) {
-      <app-system-horizon-screen class="crt" [playback]="playback" [quad]="glass" />
+      <app-system-horizon-screen
+        class="crt"
+        aria-hidden="true"
+        [playback]="playback"
+        [quad]="glass"
+      />
+      <!-- TV de vitrine (D-112): as capas dos outros cartuchos, por cima da demonstração. -->
+      <app-hero-covers class="crt" [playing]="playback.playing()" [quad]="glass" />
     }
   </div>
 </div>
