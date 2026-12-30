@@ -4,11 +4,15 @@ Uma carreira apresentada como uma campanha de videogame: desenvolvimento, IA, pr
 
 > **XP real, sem personagem.**
 
+[![A Hero do Modo Campanha: Eduardo Arine, Engenheiro de Software, ao lado de um console e uma TV de tubo](docs/readme-hero.jpg)](https://eduardoarine.github.io/modo-campanha/)
+
+**No ar:** https://eduardoarine.github.io/modo-campanha/ · [English](https://eduardoarine.github.io/modo-campanha/en)
+
 ## Sobre
 
 Portfólio profissional gamificado de **Eduardo Arine**, Engenheiro de Software com mais de 10 anos em tecnologia e formação em Tecnologia em Jogos Digitais.
 
-Projetos viram cartuchos, a trajetória vira um log de campanha e as competências formam um loadout de habilidades. Tudo real, só que na linguagem dos games.
+Projetos viram cartuchos, a trajetória vira um diário de campanha e as competências formam um arsenal de habilidades. Tudo real, só que na linguagem dos games.
 
 ## Conceito
 
@@ -20,13 +24,24 @@ Visão completa em [docs/01-product-vision.md](docs/01-product-vision.md).
 
 ## Status
 
-Publicado em https://eduardoarine.github.io/modo-campanha/ (pt-BR e en). A Home tem Hero, Player Status, Arsenal de Habilidades, Inventário de Projetos (sete cartuchos MC-CART), Diário de Campanha e Contato. O que está em aberto fica em [PENDENCIAS.md](PENDENCIAS.md).
+Publicado em https://eduardoarine.github.io/modo-campanha/, em pt-BR e inglês. A Home tem, nesta ordem:
+
+- **Hero:** quem é o Eduardo, com a TV da mesa passando as capas dos projetos.
+- **Player Status:** perfil, origem, campanha atual e foco.
+- **Arsenal de Habilidades:** quatro especialidades, sem barras nem percentuais.
+- **Inventário de Projetos:** sete cartuchos MC-CART (MC-001 a MC-007) que entram no console e abrem na TV.
+- **Diário de Campanha:** a trajetória em três capítulos, em rolagem, com mapa e linha do tempo.
+- **Contato:** GitHub, LinkedIn, currículo e e-mail.
+
+Há ainda dois modos de leitura (o **speedrun**, a campanha em uma tela, e os **comentários do desenvolvedor**) e a página de [notas de atualização](https://eduardoarine.github.io/modo-campanha/patch-notes), com o que mudou a cada publicação.
+
+O que está em aberto fica em [PENDENCIAS.md](PENDENCIAS.md).
 
 ## Stack
 
-- Angular 22 (standalone components, signals)
+- Angular 22 (standalone components, signals), com a Home pré-renderizada no build
 - TypeScript
-- SCSS
+- SCSS, com design system próprio (sem biblioteca de UI)
 - Vitest
 - GitHub Pages + GitHub Actions
 
@@ -59,6 +74,13 @@ Toda a visão de produto, experiência, arquitetura e decisões está em [`/docs
 19. [Home Slice 07 — Side Quests](docs/19-home-slice-07.md)
 20. [Game Feel 01 — cartucho → CRT](docs/20-game-feel-01.md)
 21. [Hero — refinamento de fidelidade](docs/21-hero-refinement.md)
+22. [SYSTEM HORIZON — teaser da TV da Hero](docs/22-system-horizon-teaser.md)
+23. [SYSTEM HORIZON — MVP interativo (descartado, histórico)](docs/23-system-horizon-mvp.md)
+24. [Inventário de Projetos — experiência](docs/24-project-inventory-experience.md)
+25. [Arsenal de Habilidades — Concept C](docs/25-skill-loadout-concept-c.md)
+26. [Progress e XP de campanha (proposta)](docs/26-progress-xp.md)
+
+As seções Achievements, Current Main Quest e Side Quests (documentos 16, 18 e 19) foram removidas da Home; os documentos ficam como histórico.
 
 ## Rodando localmente
 
@@ -76,15 +98,22 @@ Acesse `http://localhost:4200`.
 Outros comandos:
 
 ```bash
-npm run build             # build de produção
+npm run build             # build de produção (pré-renderiza a Home e as notas de atualização)
 npm test -- --watch=false # testes
+npx prettier --check "src/**/*.{ts,html,scss}"
+```
+
+Cada pull request para a `main` passa por Prettier, testes e build ([workflow](.github/workflows/ci.yml)).
+
+```bash
+npm run build:gh-pages    # build com o endereço do GitHub Pages
 ```
 
 ## Deploy
 
 Publicação via **GitHub Pages** com GitHub Actions ([workflow](.github/workflows/deploy-pages.yml)), em `https://eduardoarine.github.io/modo-campanha/`.
 
-O deploy é **manual** enquanto o site está em construção:
+O deploy é **manual**, por decisão: nada vai ao ar sem um disparo explícito.
 
 1. Settings → Pages → Source: **GitHub Actions** (uma única vez).
 2. Actions → **Deploy to GitHub Pages** → **Run workflow**.
